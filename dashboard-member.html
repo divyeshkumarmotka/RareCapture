@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events • RareCapture</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href=" /css/dashboard.css" />
+  <link rel="stylesheet" href=" /css/table.css" />
+  <link rel="stylesheet" href=" /css/events.css" />
+</head>
+
+<body>
+  <!-- App layout -->
+  <div class="app d-flex">
+    <aside id="sidebar" class="sidebar text-white position-fixed">
+      <div class="sidebar-top p-4 d-flex align-items-center">
+        <div class="d-flex">
+          <img src=" /images/logo.png" alt="Website Logo" class="img-fluid m-0 p-0 brand-logo">
+          <div>
+            <span class="text-white fs-5 ms-2">RareCapture</span><br>
+            <span class="slogan text-secondary ms-2">Snap it. Love it. Share it.</span>
+          </div>
+        </div>
+        <button id="sidebarClose" class="btn btn-outline-light btn-sm ms-auto d-md-none">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <nav class="nav flex-column px-2 mt-3">
+        <a class="nav-link active d-flex align-items-center" href="dashboard-member.html"><i class="ph ph-calendar-dots fs-4 me-2"></i>Events</a>
+        <a class="nav-link d-flex align-items-center" href="tasks-member.html"><i class="ph ph-check-square fs-4 me-2"></i>Tasks</a>
+        <a class="nav-link d-flex align-items-center" href="profile-.html"><i class="ph ph-user-circle fs-4 me-2"></i>Profile</a>
+      </nav>
+
+      <div class="sidebar-footer px-3 mt-auto pb-4">
+        <a href="index.html" class="text-white text-decoration-none">
+          <i class="fa-solid fa-right-from-bracket me-2"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <div class="main flex-grow-1" style="margin-left: 280px;">
+      <header class="topbar">
+        <div class="container-fluid d-flex align-items-center gap-3 py-3 top">
+          <button id="toggleSidebar" class="btn btn-outline-light d-md-none"><i class="bi bi-list"></i></button>
+
+          <div class="ms-auto d-flex justify-content-end align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <span id="navAvatarWrap"></span>
+              <div class="d-none d-sm-block">
+                <div id="navName" class="fw-semibold text-white small"></div>
+                <div id="navHandle" class="text-secondary small"></div>
+              </div>
+              <button id="profileMenu" class="btn btn-link text-white d-none d-sm-inline p-0"></button>
+            </div>
+            <a href="index.html" class="text-white text-decoration-none"><i class="fa-solid fa-right-from-bracket me-2"></i></a>
+          </div>
+        </div>
+      </header>
+
+      <main class="container-fluid py-4">
+        <div id="pageHeaderBar" class="header d-flex justify-content-between align-items-center mb-4">
+          <div class="Title">
+            <h2 class="title fw-bold">Events</h2>
+            <p class="text-secondary">View and manage your photography events.</p>
+          </div>
+          <button type="button" class="btn brand mb-4" data-bs-toggle="modal" data-bs-target="#addEventsModal">
+            <i class="bi bi-plus-lg"></i> Add Events
+          </button>
+        </div>
+
+        <div id="filtersRow" class="row inputs g-2 mb-3">
+          <div class="col-12 col-md-5">
+            <div class="input-group">
+              <span class="input-group-text bg-transparent border-0 ps-0">
+                <i class="bi bi-search text-secondary"></i>
+              </span>
+              <input id="searchInput" type="text" class="form-control" placeholder="Search Events....">
+            </div>
+          </div>
+        </div>
+
+        <section id="eventDetailWrap" class="mb-3 d-none">
+          <div class="detail-header">
+            <div>
+              <h3 id="detailTitle" class="detail-title">—</h3>
+              <div id="detailSubtitle" class="detail-sub">—</div>
+
+              <div class="mt-2">
+                <span id="detailStatusPill" class="pill pending"><i class="ph ph-clock"></i> Pending</span>
+              </div>
+
+              <ul class="nav nav-tabs modern-tabs mt-3" id="eventTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="tab-overview" data-bs-toggle="tab" data-bs-target="#pane-overview" type="button" role="tab" aria-controls="pane-overview" aria-selected="true">
+                    <i class="ph ph-info me-1"></i> Overview
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="tab-photos" data-bs-toggle="tab" data-bs-target="#pane-photos" type="button" role="tab" aria-controls="pane-photos" aria-selected="false">
+                    <i class="ph ph-camera me-1"></i> Photos <span id="tabPhotosCount" class="text-secondary"></span>
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="tab-participants" data-bs-toggle="tab" data-bs-target="#pane-participants" type="button" role="tab" aria-controls="pane-participants" aria-selected="false">
+                    <i class="ph ph-users me-1"></i> Participants <span id="tabParticipantsCount" class="text-secondary"></span>
+                  </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="tab-dashboard" data-bs-toggle="tab" data-bs-target="#pane-dashboard" type="button" role="tab" aria-controls="pane-dashboard" aria-selected="false">
+                    <i class="ph ph-chart-bar me-1"></i> Dashboard <span id="tabDashboardCount" class="text-secondary"></span>
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <div class="detail-right">
+              <button id="btnBack" class="btn btn-pill"><i class="ph ph-caret-left"></i> Back</button>
+            </div>
+          </div>
+
+          <!-- Tab panes -->
+          <div class="tab-content mt-3" id="eventTabsContent">
+            <!-- OVERVIEW -->
+            <div class="tab-pane fade show active" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview">
+              <div class="detail-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <div class="fw-bold">Event Details</div>
+                  <div class="d-flex gap-2">
+                    <button id="btnEdit" class="btn btn-pill"><i class="ph ph-pencil-simple"></i> Edit</button>
+                    <button id="btnDelete" class="btn btn-pill danger"><i class="ph ph-trash"></i> Delete</button>
+                  </div>
+                </div>
+                <div class="mini-grid">
+                  <div class="col-6">
+                    <div class="muted-label">Status</div>
+                    <div id="detStatusText" class="value-strong">—</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="muted-label">Event Date</div>
+                    <div id="detEventDate" class="value-strong">—</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="muted-label">Created</div>
+                    <div id="detCreated" class="value-strong">—</div>
+                  </div>
+                  <div class="col-6">
+                    <div class="muted-label">Photos</div>
+                    <div id="detPhotos" class="value-strong">—</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="muted-label">Description</div>
+                    <div id="detDesc" class="value-strong" style="white-space:pre-wrap;">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="detail-card">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <div class="fw-bold"><i class="ph ph-link-simple"></i> Share Link</div>
+                </div>
+                <p class="text-secondary">Share this link with customers so they can join the event and find their photos.</p>
+                <div class="d-flex gap-2">
+                  <input id="shareLink" class="share-input" readonly value="">
+                  <button id="btnCopyLink" class="btn btn-pill"><i class="ph ph-copy-simple me-1"></i>Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PHOTOS -->
+            <div class="tab-pane fade" id="pane-photos" role="tabpanel" aria-labelledby="tab-photos">
+              <div class="detail-card">
+                <div class="fw-bold mb-2">Photos</div>
+                <div class="mb-3">
+                  <div class="progress" style="height: 10px; background: rgba(255,255,255,.06);">
+                    <div id="photosProgressBar" class="progress-bar bg-success" role="progressbar" style="width:0%"></div>
+                  </div>
+                  <div id="photosProgressText" class="text-secondary mt-2 small">Loading…</div>
+                </div>
+                <div id="photosGrid" class="event-grid"></div>
+                <div id="photosEmpty" class="empty-state d-none">No photos uploaded yet.</div>
+              </div>
+            </div>
+
+            <!-- PARTICIPANTS -->
+            <div class="tab-pane fade" id="pane-participants" role="tabpanel" aria-labelledby="tab-participants">
+              <div class="detail-card">
+                <div class="fw-bold mb-2">Participants</div>
+                <div class="table-responsive-modern">
+                  <table class="table-modern">
+                    <thead>
+                      <tr>
+                        <th style="min-width:200px;">Name</th>
+                        <th style="min-width:240px;">Email</th>
+                        <th style="min-width:160px;">Joined</th>
+                        <th style="min-width:160px;">Matching</th>
+                        <th style="min-width:120px;">Matches</th>
+                        <th style="min-width:20px;">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="participantsBody">
+                      <tr><td colspan="5" class="text-secondary" style="padding:16px;">Loading…</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- DASHBOARD -->
+            <div class="tab-pane fade" id="pane-dashboard" role="tabpanel" aria-labelledby="tab-dashboard">
+              <div class="detail-card">
+                <div class="fw-bold mb-2">Processing Overview</div>
+                <div class="mb-3">
+                  <div class="progress" style="height:10px; background: rgba(255,255,255,.06);">
+                    <div id="dashProgressBar" class="progress-bar bg-success" role="progressbar" style="width:0%"></div>
+                  </div>
+                  <div id="dashProgressText" class="text-secondary mt-2 small">—</div>
+                </div>
+                <div class="kpi-row row g-3 mt-3">
+                  <div class="col-12 col-md-3">
+                    <div class="kpi-card">
+                      <div class="kpi-accent accent-green"></div>
+                      <div class="kpi-content d-flex justify-content-between align-items-start">
+                        <div>
+                          <div class="kpi-title">Photos</div>
+                          <div id="dashStatPhotos" class="kpi-value">—</div>
+                          <div class="text-secondary small" id="dashProcessedText">—</div>
+                        </div>
+                        <div class="kpi-icon"><i class="ph ph-camera"></i></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-3">
+                    <div class="kpi-card">
+                      <div class="kpi-accent accent-soft-blue"></div>
+                      <div class="kpi-content d-flex justify-content-between align-items-start">
+                        <div>
+                          <div class="kpi-title">Participants</div>
+                          <div id="dashStatParticipants" class="kpi-value">—</div>
+                          <div class="text-secondary small">Total participants</div>
+                        </div>
+                        <div class="kpi-icon"><i class="ph ph-users"></i></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-3">
+                    <div class="kpi-card">
+                      <div class="kpi-accent accent-purple"></div>
+                      <div class="kpi-content d-flex justify-content-between align-items-start">
+                        <div>
+                          <div class="kpi-title">Faces Extracted</div>
+                          <div id="dashStatFaces" class="kpi-value">—</div>
+                          <div class="text-secondary small">Faces found in processed photos</div>
+                        </div>
+                        <div class="kpi-icon"><i class="ph ph-face-mask"></i></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-3">
+                    <div class="kpi-card">
+                      <div class="kpi-accent accent-yellow"></div>
+                      <div class="kpi-content d-flex justify-content-between align-items-start">
+                        <div>
+                          <div class="kpi-title">Total Matches</div>
+                          <div id="dashStatMatches" class="kpi-value">—</div>
+                            <div class="match-breakdown small text-secondary mt-1">
+                              <span class="match-badge high">High: <strong id="dashHighMatches">0</strong></span>
+                              <span class="match-badge med">Medium: <strong id="dashMedMatches">0</strong></span>
+                              <span class="match-badge low">Low: <strong id="dashLowMatches">0</strong></span>
+                            </div>
+                        </div>
+                        <div class="kpi-icon"><i class="ph ph-target"></i></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Event Grid -->
+        <div id="eventsGrid" class="event-grid mb-3"></div>
+        <div id="eventsEmpty" class="empty-state d-none">No events to display.</div>
+
+        <!-- Pagination -->
+        <div id="eventsPagination" class="mt-3"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create Event Modal -->
+  <div class="modal fade modal-dark" id="addEventsModal" tabindex="-1" aria-labelledby="addEventLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title" id="addEventLabel">Create Event</h5>
+            <div class="muted">Create a new photography event.</div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <form id="createEventForm" novalidate>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="cuEventName">Event Name</label>
+                <input type="text" class="form-control" id="cuEventName" placeholder="Wedding Shoot 2026">
+                <div class="field-error" id="errEventName"></div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="cuDesc">Description</label>
+                <textarea id="cuDesc" class="form-control" rows="3" placeholder="Describe the event..."></textarea>
+                <div class="field-error" id="errDesc"></div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="cuDateTime">Event Date</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-transparent border-0"><i class="bi bi-calendar3 text-secondary"></i></span>
+                  <input type="datetime-local" class="form-control" id="cuDateTime" placeholder="Pick a date & time">
+                </div>
+                <div class="field-error" id="errDate"></div>
+                <small class="text-secondary">Time is captured in your local timezone and sent in UTC (ISO 8601).</small>
+              </div>
+
+              <div class="col-12">
+                <div class="field-error" id="errGeneral"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" id="btnCreateEvent" class="btn btn-brand">Create</button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- App JS -->
+  <script src=" /js/events.js"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+/* =====================================================
+   RareCapture AUTH PAGE (MATCHES DASHBOARD EXACT THEME)
+===================================================== */
+
+:root {
+    --bg-main: #161618;
+    --bg-card: #232327;
+    --border-soft: #2b2b30;
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
+}
+
+/* ================= BODY ================= */
+body {
+    background: #161618;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-primary);
+}
+
+/* ================= CARD ================= */
+.bg-card {
+    background: var(--bg-card);
+    border-radius: 24px;
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 25px 60px rgba(0,0,0,.6);
+}
+
+/* ================= LEFT CONTENT ================= */
+.left-content {
+    background: var(--bg-card);
+}
+
+/* ================= RIGHT IMAGE ================= */
+.right-content {
+    background: #1c1c20;
+}
+
+/* ================= BRANDING ================= */
+.brand-wrapper {
+    justify-content: center;
+}
+
+.brand-logo {
+    height: 55px;
+    filter: drop-shadow(0px 6px 12px rgba(249,115,22,0.4));
+}
+
+.brand-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+
+.brand-tagline {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* ================= ACCENT LABEL ================= */
+.link-accent {
+    color: var(--accent) !important;
+    font-weight: 600;
+}
+
+/* ================= TEXT ================= */
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+/* ================= INPUTS ================= */
+.form-control {
+    background: #1c1c20 !important;
+    border: 1px solid var(--border-soft) !important;
+    color: var(--text-primary) !important;
+    border-radius: 14px;
+    padding: 14px 14px;
+    transition: all .2s ease;
+}
+
+.form-control:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 0.2rem rgba(249,115,22,.15);
+    background: #1c1c20 !important;
+}
+
+/* Floating label */
+.form-floating label {
+    color: var(--text-secondary) !important;
+}
+
+/* ================= BUTTON ================= */
+.btn-accent {
+    background: linear-gradient(135deg, #f97316, #ea580c) !important;
+    border: none !important;
+    border-radius: 14px;
+    padding: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-accent:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(249,115,22,.4);
+}
+
+/* ================= LINKS ================= */
+a {
+    color: var(--accent) !important;
+}
+
+a:hover {
+    color: var(--accent-hover) !important;
+}
+
+/* ================= IMAGE ================= */
+    .right-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.right-content .ratio {
+    height: 100% !important;
+    padding-bottom: 0 !important;
+    position: relative;
+    width: 100%;
+}
+
+.right-content .ratio img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 1rem;
+}
+
+.img-wraper {
+    width: 100%;
+    height: 100%;
+}
+
+/* ================= SHADOW ================= */
+.shadow-lg {
+    box-shadow: 0 40px 80px rgba(0,0,0,.7) !important;
+}

@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event • Stats</title>
+
+  <!-- Bootstrap & icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- Your base theme -->
+  <link rel="stylesheet" href=" /css/dashboard.css" />
+  <link rel="stylesheet" href=" /css/event-stats.css">
+</head>
+
+<body>
+  <div class="app d-flex">
+    <!-- ===== Sidebar ===== -->
+    <aside id="sidebar" class="sidebar text-white position-fixed">
+      <div class="sidebar-top p-4 d-flex align-items-center">
+        <div class="d-flex">
+          <img src=" /images/logo.png" alt="Website Logo" class="img-fluid m-0 p-0 brand-logo">
+          <div class="ms-2">
+            <span class="text-white fs-5">RareCapture</span><br>
+            <span class="slogan text-secondary">Snap it. Love it. Share it.</span>
+          </div>
+        </div>
+        <button id="sidebarClose" class="btn btn-outline-light btn-sm ms-auto d-md-none">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <nav class="nav flex-column px-2 mt-3">
+        <a class="nav-link d-flex align-items-center" href="dashboard.html"><i
+            class="ph ph-calendar-dots fs-4 me-2"></i>My Events</a>
+        <a class="nav-link d-flex align-items-center" href="join-event.html"><i class="ph ph-link fs-4 me-2"></i>Join
+          Event</a>
+        <a class="nav-link d-flex align-items-center" href="reference.html"><i
+            class="ph ph-camera fs-4 me-2"></i>Reference Photos</a>
+        <a class="nav-link d-flex align-items-center" href="profile_.html"><i
+            class="ph ph-user-circle fs-4 me-2"></i>Profile</a>
+      </nav>
+
+      <div class="sidebar-footer px-3 mt-auto pb-4">
+        <a href="index.html" class="text-white text-decoration-none">
+          <i class="fa-solid fa-right-from-bracket me-2"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <div class="main flex-grow-1" style="margin-left: 280px;">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="container-fluid d-flex align-items-center gap-3 py-3 top">
+          <button id="toggleSidebar" class="btn btn-outline-light d-md-none"><i class="bi bi-list"></i></button>
+
+          <div class="ms-auto d-flex justify-content-end align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <span id="navAvatarWrap"></span>
+              <div class="d-none d-sm-block">
+                <div id="navName" class="fw-semibold text-white small"></div>
+                <div id="navHandle" class="text-secondary small"></div>
+              </div>
+              <button id="profileMenu" class="btn btn-link text-white d-none d-sm-inline p-0"></button>
+            </div>
+            <a href="index.html" class="text-white text-decoration-none">
+              <i class="fa-solid fa-right-from-bracket me-2"></i>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== Content ===== -->
+      <main class="container-fluid py-4">
+
+        <!-- Header -->
+        <section id="eventHeaderCard" class="mb-3">
+          <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+            <div>
+              <h2 id="eventTitle" class="fw-bold text-white m-0">Event</h2>
+              <div id="eventSubtitle" class="text-secondary small">Photos where you were recognized</div>
+              <div class="d-flex align-items-center gap-3 flex-wrap mt-2">
+                <span id="eventStatusPill" class="pill pill-pending">Processing…</span>
+                <span class="meta"><i class="ph ph-calendar-dots"></i><span id="eventDateLabel">—</span></span>
+                <span class="meta"><i class="ph ph-images"></i><span id="eventPhotosLabel">0 photos</span></span>
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button id="btnFind" class="btn btn-orange btn-sm"><i class="ph ph-user-focus me-1"></i>Find My
+                Photos</button>
+              <button id="btnDownloadAll" class="btn btn-indigo btn-sm"><i
+                  class="ph ph-download-simple me-1"></i>Download All</button>
+              <button id="btnLeave" class="btn btn-danger-soft btn-sm"><i class="ph ph-sign-out me-1"></i>Leave
+                Event</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="mb-4">
+          <div class="row g-3">
+            <div class="col-6 col-md-3">
+              <div class="stats-card">
+                <div class="label">Total Matches</div>
+                <div class="value" id="sumTotal">0</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="stats-card high">
+                <div class="label">High</div>
+                <div class="value" id="sumHigh">0</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="stats-card medium">
+                <div class="label">Medium</div>
+                <div class="value" id="sumMedium">0</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="stats-card low">
+                <div class="label">Low</div>
+                <div class="value" id="sumLow">0</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filters + count -->
+        <section class="filter-bar d-flex align-items-center justify-content-between mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <select id="confidenceFilter" class="filter-select">
+              <option value="all">All Confidence</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div class="text-secondary small"><span id="matchesMeta">0 matches</span></div>
+        </section>
+
+        <!-- Matches -->
+        <section>
+          <div class="row g-3" id="matchesGrid"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- JS libs -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- (Optional) your global js -->
+  <script src=" /js/dashboard.js"></script>
+
+  <script>
+    // ---------- Simple avatar from session (same as your other pages) ----------
+    (function initTopbar() {
+      const storedUser = sessionStorage.getItem('loggedInUser');
+      let user = null;
+      try { user = storedUser ? JSON.parse(storedUser) : null; } catch (e) { user = null; }
+
+      function getAvatarInitials(name) {
+        if (!name || typeof name !== "string") return "U";
+        const words = name.trim().split(/\s+/);
+        let initials = words[0]?.charAt(0).toUpperCase() || 'U';
+        if (words.length > 1) initials += words[1].charAt(0).toUpperCase();
+        return initials;
+      }
+      const $wrap = $("#navAvatarWrap");
+      if ($wrap.length) {
+        const avatarUrl = user?.avatar_url || user?.avatar || '';
+        if (avatarUrl) {
+          $wrap.html('<img src="' + avatarUrl + '" alt="avatar" class="rounded-circle border" width="36" height="36" style="object-fit:cover;">');
+        } else {
+          const initials = getAvatarInitials(user?.full_name || 'User');
+          $wrap.html(
+            '<div class="topbar-avatar" style="width:36px;height:36px;border-radius:50%;background:#f97316;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.15);">' +
+            initials + '</div>'
+          );
+        }
+        $("#navName").text(user?.full_name ?? 'Unknown');
+        const role = user?.role ?? 'Customer';
+        $("#navHandle").text(role === "studio_admin" ? "Studio Admin" : role === "studio_member" ? "Studio Member" : "Customer");
+      }
+    })();
+
+    // ---------- Event stats page logic ----------
+    $(function () {
+      const API_BASE = "http://192.168.0.222:7777";
+      const accessToken = sessionStorage.getItem("accessToken");
+      if (!accessToken) { window.location.href = "index.html"; return; }
+
+      // Read query params
+      function qp(name) {
+        const m = new RegExp("[?&]" + name + "=([^&]*)").exec(location.search);
+        return m ? decodeURIComponent(m[1]) : null;
+      }
+      const eventId = qp("event_id");
+      const tokenInUrl = qp("token") || "";
+
+      if (!eventId) {
+        alert("Missing event_id. Please open this page from your event list.");
+        window.location.href = "dashboard.html";
+        return;
+      }
+
+      // Helpers
+      function fmtDate(iso) {
+        if (!iso) return "—";
+        const d = new Date(iso);
+        return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+      }
+      function setStatusPill(status) {
+        const s = String(status || "").toLowerCase();
+        const $pill = $("#eventStatusPill");
+        $pill.removeClass("pill-completed pill-pending pill-paused");
+        if (s === "completed") $pill.addClass("pill-completed").text("Completed");
+        else if (s === "pending" || s === "processing") $pill.addClass("pill-pending").text("Processing…");
+        else $pill.addClass("pill-paused").text(status || "Paused");
+      }
+
+      // API wrappers
+      function getEvent(ok, err) {
+        $.ajax({
+          url: API_BASE + "/api/v1/events/" + encodeURIComponent(eventId),
+          headers: { Authorization: "Bearer " + accessToken },
+          success: ok,
+          error: err || function () { alert("Failed to load event."); }
+        });
+      }
+      function getSummary(ok, err) {
+        $.ajax({
+          url: API_BASE + "/api/v1/events/" + encodeURIComponent(eventId) + "/matches/summary",
+          headers: { Authorization: "Bearer " + accessToken },
+          success: ok,
+          error: err || function () { }
+        });
+      }
+      function getMatches(ok, err) {
+        $.ajax({
+          url: API_BASE + "/api/v1/events/" + encodeURIComponent(eventId) + "/matches",
+          headers: { Authorization: "Bearer " + accessToken },
+          success: ok,
+          error: err || function () { }
+        });
+      }
+
+      // Rematch API: POST /api/v1/events/{event_id}/rematch  body: { event_id }
+      function postRematch(eventId, ok, err) {
+        $.ajax({
+          url: API_BASE + "/api/v1/events/" + encodeURIComponent(eventId) + "/rematch",
+          method: "POST",
+          contentType: "application/json",
+          headers: { Authorization: "Bearer " + accessToken },
+          data: JSON.stringify({ event_id: eventId }),
+          success: ok,
+          error: err || function (xhr) {
+            const msg = xhr?.responseJSON?.detail || xhr?.responseJSON?.message || "Failed to start face matching.";
+            Swal.fire({
+              icon: "error",
+              title: "Couldn’t start matching",
+              text: msg
+            });
+          }
+        });
+      }
+
+      // Renderers
+      function renderHeader(ev) {
+        $("#eventTitle").text(ev.name || "Event");
+        $("#eventSubtitle").text("Photos where you were recognized");
+        $("#eventDateLabel").text(fmtDate(ev.event_date));
+        $("#eventPhotosLabel").text((ev.total_photos || 0) + " photos");
+        setStatusPill(ev.processing_status);
+      }
+      function renderSummary(sum) {
+        $("#sumTotal").text(sum.total_matches || 0);
+        $("#sumHigh").text(sum.high_confidence || 0);
+        $("#sumMedium").text(sum.medium_confidence || 0);
+        $("#sumLow").text(sum.low_confidence || 0);
+      }
+
+      function getConfidenceLevel(match) {
+        const level = (match.confidence_level || match.level || "").toString().toLowerCase();
+        if (level === "high" || level === "medium" || level === "low") return level;
+
+        const score = Number(match.confidence || match.score || NaN);
+        if (!isNaN(score)) {
+          if (score >= 0.80) return "high";
+          if (score >= 0.60) return "medium";
+          return "low";
+        }
+        return "low"; // default
+      }
+
+      const photoUrlCache = new Map();
+
+      function DOWNLOAD_URL(photoId) {
+        return `http://192.168.0.222:7777/api/v1/photos/${encodeURIComponent(photoId)}/download`;
+      }
+
+      function resolveThumb(match, cb) {
+        if (match.thumbnail_url) { cb(match.thumbnail_url); return; }
+        if (match.photo_url) { cb(match.photo_url); return; }
+
+        var photoId = match.event_photo_id || match.photo_id || (match.photo && match.photo.id) || match.id;
+        if (!photoId) { cb(null); return; }
+
+        if (photoUrlCache.has(photoId)) { cb(photoUrlCache.get(photoId)); return; }
+
+        fetch(DOWNLOAD_URL(photoId), { headers: { Authorization: 'Bearer ' + accessToken } })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error('Download failed: ' + resp.status);
+            return resp.blob();
+          })
+          .then(function (blob) {
+            var url = URL.createObjectURL(blob);
+            photoUrlCache.set(photoId, url);
+            cb(url);
+          })
+          .catch(function () { cb(null); });
+      }
+
+      // Download handler: uses resolveThumb to get blob URL, then triggers download
+      $(document).on("click", ".js-download", function () {
+        const $btn = $(this);
+        const pid = $btn.data("photo-id");
+        const name = String($btn.data("filename") || "photo.jpg");
+
+        // Find the match backing this button from the last rendered set (allMatches or filtered)
+        // If you have the match object at hand when creating the card, you could also store serialized data-*.
+        // Here we will try to resolve using a lightweight object with just ids:
+        const stubMatch = {
+          event_photo_id: pid,
+          photo_id: pid,
+          id: pid
+        };
+
+        // Provide visual feedback
+        const original = $btn.html();
+        $btn.prop("disabled", true).html('<i class="ph ph-spinner-gap" style="animation: spin 1s linear infinite;"></i> Downloading');
+
+        resolveThumb(stubMatch, function (url) {
+          if (url) {
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+          } else {
+            Swal.fire({ icon: "error", title: "Download failed", text: "Could not fetch the photo." });
+          }
+          $btn.prop("disabled", false).html(original);
+        });
+      });
+
+      // Tiny spinner keyframes (optional)
+      const styleSpin = document.createElement('style');
+      styleSpin.innerHTML = `
+@keyframes spin { to { transform: rotate(360deg); } }
+`;
+      document.head.appendChild(styleSpin);
+
+
+      let allMatches = [];
+
+      function renderMatches(list) {
+        const $grid = $("#matchesGrid").empty();
+        $("#matchesMeta").text(list.length + " matches");
+
+        if (!list.length) {
+          $grid.append('<div class="col-12 text-secondary">No matches yet. Please check again later.</div>');
+          return;
+        }
+
+        list.forEach(matches => {
+          // Placeholder image
+          const placeholder = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+            "<svg xmlns='http://www.w3.org/2000/svg' width='640' height='480'>" +
+            "<rect width='100%' height='100%' fill='#0f1115'/>" +
+            "</svg>"
+          );
+
+          // Build column + card with badges (accuracy + confidence)
+          const $col = $(`
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="match-card position-relative">
+              <div class="accuracy-badge">—</div>
+              <div class="conf-level-badge">—</div>
+
+              <!-- Placeholder image (will be swapped) -->
+              <img alt="match" src="${placeholder}" loading="lazy" decoding="async">
+
+              <!-- Full-card download overlay (appears on hover) -->
+              <div class="download-overlay">
+                <button type="button"
+                        class="btn-download js-download"
+                        data-photo-id="${matches.event_photo_id || matches.photo_id || (matches.photo && matches.photo.id) || matches.id || ''}"
+                        data-filename="${(matches.id || 'photo') + '.jpg'}"
+                        aria-label="Download this photo">
+                  <i class="ph ph-download-simple"></i>
+                  Download
+                </button>
+              </div>
+            </div>
+          </div>
+        `);
+
+          // Determine level + accuracy
+          const level = getConfidenceLevel(matches);
+          const raw = Number(matches.similarity_score ?? matches.confidence ?? matches.score ?? NaN);
+          const accuracy = isNaN(raw) ? null : Math.max(0, Math.min(100, Math.round(raw * 100)));
+
+          const $conf = $col.find(".conf-level-badge");
+          const $acc = $col.find(".accuracy-badge");
+          if (level === "high") $conf.text("High").attr("class", "conf-level-badge conf-high");
+          else if (level === "medium") $conf.text("Medium").attr("class", "conf-level-badge conf-medium");
+          else $conf.text("Low").attr("class", "conf-level-badge conf-low");
+          $acc.text(accuracy !== null ? `${accuracy}%` : "—");
+
+          // Resolve image blob URL and swap placeholder
+          resolveThumb(matches, url => {
+            if (!url) return;
+            const img = $col.find("img").get(0);
+            if (img) img.src = url;
+          });
+
+          // ---------- 5) Append to grid ----------
+          $grid.append($col);
+        });
+      }
+
+      function applyFilter() {
+        const val = $("#confidenceFilter").val(); // all|high|medium|low
+        if (val === "all") { renderMatches(allMatches); return; }
+        const filtered = allMatches.filter(m => getConfidenceLevel(m) === val);
+        renderMatches(filtered);
+      }
+
+      // Build a unique list of photo IDs from matches
+      function collectPhotoIds(matches) {
+        const ids = new Set();
+        (matches || []).forEach(m => {
+          const pid = m.event_photo_id || m.photo_id || (m.photo && m.photo.id) || m.id;
+          if (pid) ids.add(pid);
+        });
+        return Array.from(ids);
+      }
+
+      function postBatchDownload(photoIds, ok, err) {
+        $.ajax({
+          url: "http://192.168.0.222:7777/api/v1/photos/batch-download",
+          method: "POST",
+          headers: { Authorization: "Bearer " + accessToken },
+          data: JSON.stringify({ photo_ids: photoIds }),
+          contentType: "application/json",
+          xhrFields: { responseType: "blob" },      
+          success: ok,
+          error: err || function (xhr) {
+            let msg = "Failed to prepare the download.";
+            try {
+              const text = xhr.responseText || "";
+              const j = text ? JSON.parse(text) : null;
+              msg = j?.detail || j?.message || msg;
+            } catch (_) {}
+            Swal.fire({ icon: "error", title: "Download failed", text: msg });
+          }
+        });
+      }
+
+      // Actions (basic)
+      $("#confidenceFilter").on("change", applyFilter);
+
+        $("#btnFind").on("click", function () {
+          const $btn = $(this);
+          const originalHtml = $btn.html();
+
+          // Subtle loading state on the button
+          $btn.prop("disabled", true)
+              .html('<i class="ph ph-spinner-gap me-1" style="animation: spin 1s linear infinite;"></i>Starting…');
+
+          postRematch(eventId, function (res) {
+
+            Swal.fire({
+              icon: "info",
+              title: "Face matching has started",
+              text: "Your results will appear shortly.",
+              showConfirmButton: false,
+              timer: 2200,
+              timerProgressBar: true,
+            });
+          }, function (xhr) {
+            const msg = xhr?.responseJSON?.detail || xhr?.responseJSON?.message || "Unable to start face matching.";
+            Swal.fire({
+              icon: "error",
+              title: "Action failed",
+              text: msg
+            });
+          }).always?.(() => {
+            // Restore button state
+            $btn.prop("disabled", false).html(originalHtml);
+          });
+
+          // Safety restore in case .always is not present in your jQuery chain
+          setTimeout(() => {
+            if ($btn.prop("disabled")) $btn.prop("disabled", false).html(originalHtml);
+          }, 4000);
+        });
+
+        $("#btnDownloadAll").on("click", function () {
+          // Collect IDs from the current matches array in memory
+          const photoIds = collectPhotoIds(allMatches);
+
+          if (!photoIds.length) {
+            Swal.fire({
+              icon: "info",
+              title: "No photos to download",
+              text: "There are no matched photos available yet.",
+              showConfirmButton: false,
+              timer: 1600
+            });
+            return;
+          }
+
+          const $btn = $(this);
+          const originalHtml = $btn.html();
+
+          // Button loading state
+          $btn.prop("disabled", true)
+              .html('<i class="ph ph-spinner-gap me-1" style="animation: spin 1s linear infinite;"></i>Preparing…');
+
+          postBatchDownload(photoIds, function (zipBlob, status, xhr) {
+            // Suggest a filename (use header if provided, else fallback)
+            let filename = `event-${(typeof eventId === "string" ? eventId.slice(0, 8) : "photos")}-matches.zip`;
+            const disp = xhr.getResponseHeader && xhr.getResponseHeader("Content-Disposition");
+            if (disp) {
+              const m = /filename="?([^"]+)"?/i.exec(disp);
+              if (m && m[1]) filename = m[1];
+            }
+
+            // Create object URL & trigger a download
+            const url = URL.createObjectURL(zipBlob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+
+            // Subtle success alert (optional)
+            Swal.fire({
+              icon: "success",
+              title: "Download ready",
+              text: "Your ZIP file is downloading.",
+              timer: 1400,
+              showConfirmButton: false
+            });
+          }, function (xhr) {
+            const msg = xhr?.responseJSON?.detail || xhr?.responseJSON?.message || "Could not create a ZIP of your photos.";
+            Swal.fire({ icon: "error", title: "Download failed", text: msg });
+          }).always?.(() => {
+            $btn.prop("disabled", false).html(originalHtml);
+          });
+
+          // Safety restore if `.always` is not available in your jQuery chain
+          setTimeout(() => {
+            if ($btn.prop("disabled")) $btn.prop("disabled", false).html(originalHtml);
+          }, 8000);
+        });
+
+      $("#btnLeave").on("click", function () {
+        Swal.fire({
+          title: "Leave this event?",
+          text: "Are you sure you want to leave?",
+          icon: "warning",
+          showCancelButton: true,
+          confirmButtonColor: "#ef4444",  // red
+          cancelButtonColor: "#374151",   // gray
+          confirmButtonText: "Yes, leave",
+          cancelButtonText: "Cancel",
+          reverseButtons: true,
+          allowOutsideClick: false,
+          allowEscapeKey: true
+        }).then(function (result) {
+          if (!result.isConfirmed) {
+            Swal.fire({
+              icon: "info",
+              title: "Cancelled",
+              text: "You are still in this event.",
+              timer: 1200,
+              showConfirmButton: false
+            });
+            return;
+          }
+
+          // Call LEAVE API
+          $.ajax({
+            url: API_BASE + "/api/v1/events/" + encodeURIComponent(eventId) + "/leave",
+            method: "POST",
+            headers: { "Authorization": "Bearer " + accessToken },
+            success: function () {
+              Swal.fire({
+                icon: "success",
+                title: "Event left successfully",
+                timer: 1300,
+                showConfirmButton: false
+              }).then(function () {
+                window.location.href = "dashboard.html";
+              });
+            },
+            error: function (xhr) {
+              const backendMsg = (xhr && xhr.responseJSON && (xhr.responseJSON.message || xhr.responseJSON.error)) || "";
+              Swal.fire({
+                icon: "error",
+                title: "Failed to leave",
+                text: backendMsg || "Something went wrong. Please try again."
+              });
+            }
+          });
+        });
+      });
+
+      // Boot
+      getEvent(ev => {
+        renderHeader(ev);
+
+        getSummary(sum => { renderSummary(sum); });
+
+        getMatches(data => {
+          allMatches = Array.isArray(data?.matches) ? data.matches : [];
+          applyFilter();
+        });
+      });
+    });
+  </script>
+</body>
+</html>

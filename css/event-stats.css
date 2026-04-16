@@ -1,0 +1,301 @@
+/* =============================
+   GLOBAL MODERN DARK THEME
+   ============================= */
+body {
+  background: #08090c;
+  color: #e5e7eb;
+  font-family: 'Poppins', system-ui;
+}
+
+.sidebar, .topbar {
+  background: #0d0f13;
+  border-color: rgba(255,255,255,.05) !important;
+}
+
+/* =============================
+   HEADER CARD
+   ============================= */
+#eventHeaderCard {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 16px;
+  padding: 22px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 20px rgba(0,0,0,.25);
+}
+
+#eventHeaderCard h2 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* Status pill */
+.pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pill-completed {
+  background: rgba(34,197,94,.15);
+  color: #22c55e;
+  border: 1px solid rgba(34,197,94,.35);
+}
+
+.pill-pending {
+  background: rgba(250,204,21,.15);
+  color: #facc15;
+  border: 1px solid rgba(250,204,21,.35);
+}
+
+.pill-paused {
+  background: rgba(148,163,184,.18);
+  color: #94a3b8;
+  border: 1px solid rgba(148,163,184,.4);
+}
+
+/* =============================
+   SUMMARY CARDS
+   ============================= */
+.stats-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,.06);
+  padding: 22px;
+  border-radius: 16px;
+  height: 100%;
+  box-shadow: 0 0 12px rgba(0,0,0,.15);
+  transition: 0.25s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,255,255,.14);
+}
+
+.stats-card .label {
+  color: #a1a1aa;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.stats-card .value {
+  font-size: 32px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.stats-card.high .value { color: #22c55e; }
+.stats-card.medium .value { color: #f59e0b; }
+.stats-card.low .value { color: #f97316; }
+
+/* =============================
+   FILTER BAR
+   ============================= */
+.filter-bar {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,.06);
+  padding: 14px 18px;
+  border-radius: 16px;
+}
+
+.filter-select {
+  background: #111216;
+  color: #e5e7eb;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+/* =============================
+   MATCH CARD (MAIN UPGRADE)
+   ============================= */
+.match-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 14px rgba(0,0,0,.22);
+  transition: 0.25s ease;
+}
+
+.match-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(249,115,22,.3);
+}
+
+.match-card img {
+  width: 100%;
+  height: 260px;         /* Larger */
+  object-fit: cover;
+  background: #0f1115;
+}
+
+/* Accuracy Label */
+.accuracy-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+/* Confidence level label */
+.conf-level-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(34,197,94,.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #22c55e;
+}
+
+.conf-medium { background: rgba(245,158,11,.2); color: #f59e0b; }
+.conf-low { background: rgba(249,115,22,.2); color: #f97316; }
+
+/* Card footer meta */
+.match-meta {
+  padding: 12px 14px;
+  font-size: 13px;
+  color: #c5c6d0;
+  border-top: 1px solid rgba(255,255,255,.06);
+}
+
+/* =============================
+   MODERN BUTTONS
+   ============================= */
+.btn-orange {
+  background: linear-gradient(135deg,#f97316,#ea580c);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(249,115,22,.45);
+}
+
+.btn-orange:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-indigo {
+  background: linear-gradient(135deg,#6366f1,#4f46e5);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
+  box-shadow: 0 0 8px rgba(99,102,241,.4);
+}
+
+.btn-indigo:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btn-danger-soft {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  background: rgba(239,68,68,.12);
+  border: 1px solid rgba(239,68,68,.35);
+  color: #ef4444;
+}
+
+.btn-danger-soft:hover {
+  background: rgba(239,68,68,.18);
+  transform: translateY(-1px);
+}
+
+.accuracy-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(0,0,0,.55);
+  backdrop-filter: blur(6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.15);
+}
+
+.conf-level-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(34,197,94,.18);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #22c55e;
+}
+
+/* Variants for confidence */
+.conf-high   { background: rgba(34,197,94,.18);  color: #22c55e; }   
+.conf-medium { background: rgba(245,158,11,.2);  color: #f59e0b; }  
+.conf-low    { background: rgba(249, 22, 22, 0.2);  color: #f91616; }   
+
+.match-card {
+  position: relative;
+}
+
+.match-card .download-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;               
+  top: 0;                  
+  display: flex;
+  align-items: flex-end;   
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(0,0,0,.65) 85%);
+  padding: 12px;           
+}
+
+.match-card:hover .download-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* The download button styled to match your theme */
+.download-overlay .btn-download {
+  background: #f97316; 
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 100px;
+  font-weight: 700;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(79,70,229,.35);
+
+}
+.download-overlay .btn-download:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.download-overlay .btn-download i {
+  font-size: 16px;
+}

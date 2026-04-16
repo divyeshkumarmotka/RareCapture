@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile • RareCapture</title>
+
+  <!-- Bootstrap & icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- Your CSS -->
+  <link rel="stylesheet" href=" /css/dashboard.css" />
+  <link rel="stylesheet" href=" /css/profile.css" />
+
+  <!-- SweetAlert2 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+</head>
+
+<body>
+  <div class="app d-flex">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar text-white position-fixed">
+      <div class="sidebar-top p-4 d-flex align-items-center">
+        <div class="d-flex">
+          <img src=" /images/logo.png" alt="Website Logo" class="img-fluid m-0 p-0 w-25" />
+          <div>
+            <span class="text-white fs-5 ms-2">RareCapture</span><br />
+            <span class="slogan text-secondary ms-2">Snap it. Love it. Share it.</span>
+          </div>
+        </div>
+        <button id="sidebarClose" class="btn btn-outline-light btn-sm ms-auto d-md-none">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <nav class="nav flex-column px-2">
+        <a class="nav-link d-flex align-items-center" href="dashboard-admin.html">
+          <i class="ph-light ph-squares-four fs-4 me-2"></i> Dashboard
+        </a>
+        <a class="nav-link d-flex align-items-center" href="users.html">
+          <i class="ph-light ph-users fs-4 me-2"></i> User Managment
+        </a>
+        <a class="nav-link d-flex align-items-center" href="events-.html">
+          <i class="ph ph-calendar-dots fs-4 me-2"></i>Events <span class="badge bg-primary ms-auto">NEW</span>
+        </a>
+        <a class="nav-link d-flex align-items-center" href="tasks.html">
+          <i class="ph ph-check-square fs-4 me-2"></i>Tasks
+        </a>
+        <a class="nav-link active d-flex align-items-center" href="profile.html">
+          <i class="ph ph-user-circle fs-4 me-2"></i> Profile
+        </a>
+      </nav>
+
+      <div class="sidebar-footer px-3 mt-auto pb-4">
+        <a href="index.html" class="text-white text-decoration-none">
+          <i class="fa-solid fa-right-from-bracket me-2"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main flex-grow-1" style="margin-left: 280px;">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="container-fluid d-flex align-items-center gap-3 py-3 top">
+          <button id="toggleSidebar" class="btn btn-outline-light d-md-none"><i class="bi bi-list"></i></button>
+
+          <div class="ms-auto d-flex justify-content-end align-items-center gap-3">
+            <div class="d-flex align-items-center gap-2">
+              <span id="navAvatarWrap"></span>
+
+              <div class="d-none d-sm-block">
+                <div id="navName" class="fw-semibold text-white small"></div>
+                <div id="navHandle" class="text-secondary small"></div>
+              </div>
+              <button id="profileMenu" class="btn btn-link text-white d-none d-sm-inline p-0"></button>
+            </div>
+            <a href="index.html" class="text-white text-decoration-none"><i
+                class="fa-solid fa-right-from-bracket me-2"></i></a>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== Page content ===== -->
+      <main class="container-fluid py-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <h2 class="title fw-bold">Profile</h2>
+            <p class="subtitle">Manage your account information and settings</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- LEFT: Profile Information -->
+          <div class="col-12 col-xl-5">
+            <div class="profile-card h-100">
+              <div class="card-head">Profile Information</div>
+              <div class="card-body">
+                <div class="d-flex flex-column align-items-center text-center">
+                  <div id="avatarHolder" class="avatar-xl">U</div>
+                  <img id="avatarImg" class="avatar-img d-none" alt="avatar" />
+
+                  <div class="mt-3">
+                    <div id="pfName" class="fs-4 fw-semibold">Unknown</div>
+                    <div class="mt-2">
+                      <span id="pfRoleChip" class="chip customer"><i class="ph ph-user"></i> Customer</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="row g-3">
+                  <div class="col-12">
+                    <div class="muted-label mb-1"><i class="ph ph-at me-1"></i> Email</div>
+                    <div id="pfEmail" class="value-strong">—</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="muted-label mb-1"><i class="ph ph-calendar me-1"></i> Member Since</div>
+                    <div id="pfMemberSince" class="value-strong">—</div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="muted-label mb-1"><i class="ph ph-clock me-1"></i> Last Login</div>
+                    <div id="pfLastLogin" class="value-strong">—</div>
+                  </div>
+                  <div class="col-12">
+                    <div class="muted-label mb-1"><i class="ph ph-shield-check me-1"></i> Status</div>
+                    <span id="pfStatus" class="pill on">Active</span>
+                  </div>
+                </div>
+
+                <div class="mt-4 d-flex gap-2">
+                  <button id="btnRefresh" class="btn btn-outline-light btn-sm">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: SINGLE merged block -->
+          <div class="col-12 col-xl-7">
+            <div class="profile-card">
+              <div class="card-head">Account Settings</div>
+              <div class="card-body">
+                <!-- Single form for name, email, current/new password -->
+                <form id="profileForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="fullNameInput">Full Name</label>
+                      <input id="fullNameInput" type="text" class="form-control" placeholder="Your name" disabled />
+                      <small class="text-danger" id="fullNameError"></small>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="emailInput">Email Address</label>
+                      <input id="emailInput" type="email" class="form-control" placeholder="name@example.com"
+                        disabled />
+                      <small class="text-danger" id="emailError"></small>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="currentPassword">Current password</label>
+                      <input id="currentPassword" type="password" class="form-control" placeholder="Current password"
+                        disabled />
+                      <small class="text-danger" id="currentPasswordError"></small>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="form-label" for="newPassword">New password</label>
+                      <input id="newPassword" type="password" class="form-control" placeholder="New password"
+                        disabled />
+                      <small class="text-danger" id="newPasswordError"></small>
+                    </div>
+                    <div class="col-12">
+                      <div class="d-flex gap-2">
+                        <button id="btnEdit" type="button" class="btn btn-brand mt-1">
+                          <i class="bi bi-pencil me-1"></i>Edit Account Settings
+                        </button>
+                        <button id="btnSave" type="submit" class="btn btn-success mt-1 d-none">
+                          <i class="bi bi-save me-1"></i>Save
+                        </button>
+                        <button id="btnCancel" type="button" class="btn btn-outline-light mt-1 d-none">
+                          Cancel
+                        </button>
+                      </div>
+                      <small class="text-secondary d-block mt-2">
+                        Password change is optional. Leave it blank if you only want to update your name or email.
+                      </small>
+                    </div>
+                  </div>
+                </form>
+                <!-- /form -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- ===== Page logic ===== -->
+  <script>
+    const API_BASE = 'http://192.168.0.222:7777/api/v1';
+
+    // If your backend wants password fields OMITTED when blank, set this to false
+    const includePasswordWhenBlank = false;
+
+    // Proper escape
+    const esc = (s) => String(s ?? '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+    // Relative time
+    (function ($) {
+      $.timeAgo = function (input) {
+        if (!input) return '—';
+        let dateStr = input;
+        let dateObj = new Date(dateStr);
+        let options = { day: '2-digit', month: 'short', year: 'numeric' };
+        let formattedDate = dateObj.toLocaleDateString('en-GB', options).replace(' ', ', ');
+        return formattedDate;
+      };
+    })(jQuery);
+
+    function statusPill(active) {
+      return active
+        ? `<span class="pill on"><i class="ph ph-check-circle"></i> Active</span>`
+        : `<span class="pill off"><i class="ph ph-x-circle"></i> Deactivated</span>`;
+    }
+
+    function getAvatarInitials(name) {
+      if (!name || typeof name !== "string") return "U";
+      const words = name.trim().split(/\s+/);
+      let initials = words[0]?.charAt(0).toUpperCase() || 'U';
+      if (words.length > 1) {
+        initials += words[1].charAt(0).toUpperCase();
+      }
+      return initials;
+    }
+
+    function renderTopbarAvatar({ name, avatarUrl } = {}) {
+      const $wrap = $("#navAvatarWrap");
+      if (!$wrap.length) return;
+
+      if (avatarUrl) {
+        $wrap.html(`
+          <img src="${avatarUrl}"
+              alt="avatar"
+              class="rounded-circle border"
+              width="36" height="36"
+              style="object-fit:cover;">
+        `);
+        return;
+      }
+
+      const initials = getAvatarInitials(name);
+      $wrap.html(`
+        <div class="topbar-avatar"
+            aria-label="avatar"
+            title="${name ? String(name).replace(/"/g, '&quot;') : 'User'}"
+            style="
+                width:36px;height:36px;border-radius:50%;
+                background:#f97316;color:#fff;
+                display:flex;align-items:center;justify-content:center;
+                font-weight:700;font-size:14px;line-height:1;
+                border:1px solid rgba(255,255,255,.15);
+            ">
+          ${initials}
+        </div>
+      `);
+    }
+
+
+    // Header user
+    (function initHeader() {
+      const storedUser = sessionStorage.getItem('loggedInUser') || sessionStorage.getItem('user');
+      let user = null; try { user = storedUser ? JSON.parse(storedUser) : null; } catch (e) { }
+      const full_name = user?.full_name ?? 'Unknown';
+      const role = user?.role ?? 'Customer';
+      $("#navName").text(full_name);
+      $("#navHandle").text(role === 'studio_admin' ? 'Studio Admin' : role === 'studio_member' ? 'Studio Member' : 'Customer');
+
+      renderTopbarAvatar({
+        name: full_name,
+        avatarUrl: user?.avatar_url || user?.avatar || ''
+      });
+    })();
+
+    // Fetch JSON helper
+    async function fetchJSON(url, options) {
+      try {
+        const resp = await fetch(url, options);
+        const data = await resp.json().catch(() => null);
+        return { ok: resp.ok, data, status: resp.status };
+      } catch (e) { return { ok: false, data: null, status: 0 }; }
+    }
+
+    async function fetchProfile() {
+      const token = sessionStorage.getItem('accessToken') || sessionStorage.getItem('Bearer') || '';
+      const headers = token ? { 'Authorization': 'Bearer ' + token } : {};
+      // try users/me (GET works perfectly per your note)
+      let r = await fetchJSON(`${API_BASE}/users/me`, { method: 'GET', headers });
+      if (r.ok && r.data) return r.data.user ?? r.data;
+      // fallback auth/me
+      r = await fetchJSON(`${API_BASE}/auth/me`, { method: 'GET', headers });
+      if (r.ok && r.data) return r.data.user ?? r.data;
+      // session fallback
+      try {
+        const raw = sessionStorage.getItem('loggedInUser') || sessionStorage.getItem('user');
+        if (raw) return JSON.parse(raw);
+      } catch (e) { }
+      return null;
+    }
+
+    function fillProfileUI(profile) {
+      const name = profile?.full_name ?? 'Unknown';
+      const email = profile?.email ?? '—';
+      const role = (profile?.role ?? 'customer').toLowerCase();
+      const is_active = (profile?.is_active ?? true);
+      const created_at = profile?.created_at ?? profile?.created ?? null;
+      const last_login = profile?.last_login ?? profile?.lastLogin ?? null;
+      const avatar_url = profile?.avatar_url ?? profile?.avatar ?? null;
+
+      $("#pfName").text(name);
+      $("#pfEmail").text(email);
+      $("#pfRoleChip").attr('class', `chip ${role}`).html(`<i class="ph ph-user"></i> ${role.replace('_', ' ')}`);
+      $("#pfStatus").replaceWith($(statusPill(is_active)).attr('id', 'pfStatus'));
+      $("#pfMemberSince").text($.timeAgo(created_at));
+      $("#pfLastLogin").text($.timeAgo(last_login));
+
+      if (avatar_url) {
+        $("#avatarImg").attr('src', avatar_url).removeClass('d-none');
+        $("#avatarHolder").addClass('d-none');
+        $("#navAvatar").attr('src', avatar_url);
+      } else {
+        const initials = String(name).trim().split(/\s+/).slice(0, 2).map(s => s[0]?.toUpperCase() || 'U').join('');
+        $("#avatarHolder").text(initials).removeClass('d-none');
+        $("#avatarImg").addClass('d-none');
+      }
+
+      // form values
+      $("#fullNameInput").val(name);
+      $("#emailInput").val(email);
+
+      // clear security
+      $("#currentPassword, #newPassword").val('');
+      $("#currentPasswordError, #newPasswordError").text('');
+    }
+
+    function validateFullName() {
+      const v = $("#fullNameInput").val().trim();
+      const ok = v.length >= 3 && v.length <= 60;
+      $("#fullNameError").text(ok ? '' : 'Full name must be 3–60 characters');
+      return ok;
+    }
+    function validateEmail() {
+      const v = $("#emailInput").val().trim();
+      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      $("#emailError").text(ok ? '' : 'Enter a valid email address');
+      return ok;
+    }
+    function validateNewPassword() {
+      const v = $("#newPassword").val();
+      if (!v) { $("#newPasswordError").text(''); return true; } // optional
+      const rx = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()])[A-Za-z\d!@#$%^&*()]{8,12}$/;
+      const ok = rx.test(v);
+      $("#newPasswordError").text(ok ? '' : '8–12 chars, 1 uppercase, 1 lowercase, 1 number, 1 special char');
+      return ok;
+    }
+    function validateCurrentPassword() {
+      // required only if new password is provided
+      const cur = $("#currentPassword").val();
+      const npw = $("#newPassword").val();
+      const ok = !npw || (npw && !!cur);
+      $("#currentPasswordError").text(ok ? '' : 'Current password is required to change password');
+      return ok;
+    }
+
+    // Toggle edit
+    function enterEdit() {
+      $("#fullNameInput, #emailInput, #currentPassword, #newPassword").prop('disabled', false);
+      $("#btnEdit").addClass('d-none');
+      $("#btnSave, #btnCancel").removeClass('d-none');
+      $("#currentPassword, #newPassword").val('');
+      $("#fullNameInput").focus();
+    }
+    function cancelEdit() {
+      $("#btnSave, #btnCancel").addClass('d-none');
+      $("#btnEdit").removeClass('d-none');
+      $("#fullNameInput, #emailInput, #currentPassword, #newPassword").prop('disabled', true);
+      fetchProfile().then(p => { if (p) fillProfileUI(p); });
+    }
+
+    async function saveUnified(e) {
+      e.preventDefault();
+      const token = sessionStorage.getItem('accessToken') || sessionStorage.getItem('Bearer') || '';
+      if (!token) {
+        Swal.fire({ icon: 'error', title: 'Not authenticated', text: 'Please log in again.' });
+        return;
+      }
+
+      const v1 = validateFullName();
+      const v2 = validateEmail();
+      const v3 = validateNewPassword();
+      const v4 = validateCurrentPassword();
+      if (!(v1 && v2 && v3 && v4)) return;
+
+      const full_name = $("#fullNameInput").val().trim();
+      const email = $("#emailInput").val().trim();
+      const current_password = $("#currentPassword").val();
+      const new_password = $("#newPassword").val();
+
+      const bodyObj = { full_name, email, current_password, new_password };
+
+      if (!includePasswordWhenBlank && !new_password && !current_password) {
+        delete bodyObj.current_password;
+        delete bodyObj.new_password;
+      }
+
+      const r = await fetchJSON(`${API_BASE}/auth/me`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify(bodyObj)
+      });
+
+      if (r.ok) {
+        // patch session
+        try {
+          const raw = sessionStorage.getItem('loggedInUser') || sessionStorage.getItem('user');
+          if (raw) {
+            const u = JSON.parse(raw);
+            u.full_name = full_name;
+            u.email = email;
+            if (sessionStorage.getItem('loggedInUser')) sessionStorage.setItem('loggedInUser', JSON.stringify(u));
+            if (sessionStorage.getItem('user')) sessionStorage.setItem('user', JSON.stringify(u));
+          }
+        } catch (e) { }
+
+        const fresh = await fetchProfile();
+        if (fresh) fillProfileUI(fresh);
+        Swal.fire({ icon: 'success', title: 'Saved', text: 'Profile updated successfully.', timer: 1300, showConfirmButton: false });
+        cancelEdit();
+      } else {
+        Swal.fire({ icon: 'error', title: 'Update failed', text: r.data?.detail || r.data?.message || 'Unable to save changes.' });
+      }
+    }
+
+    // Init
+    $(async function () {
+      const profile = await fetchProfile();
+      if (profile) fillProfileUI(profile);
+
+      $("#btnRefresh").on('click', async () => {
+        const p = await fetchProfile();
+        if (p) fillProfileUI(p);
+        Swal.fire({ icon: 'success', title: 'Refreshed', timer: 900, showConfirmButton: false });
+      });
+
+      $("#btnEdit").on('click', enterEdit);
+      $("#btnCancel").on('click', cancelEdit);
+      $("#profileForm").on('submit', saveUnified);
+
+      // live validation
+      $("#fullNameInput").on('input', validateFullName);
+      $("#emailInput").on('input', validateEmail);
+      $("#newPassword").on('input', validateNewPassword);
+      $("#currentPassword").on('input', validateCurrentPassword);
+    });
+  </script>
+</body>
+
+</html>

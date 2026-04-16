@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Management • RareCapture</title>
+
+  <!-- Bootstrap & icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href=" /css/dashboard.css" />
+  <link rel="stylesheet" href=" /css/table.css">
+</head>
+
+<body>
+  <div class="app d-flex">
+    <aside id="sidebar" class="sidebar text-white position-fixed">
+      <div class="sidebar-top p-4 d-flex align-items-center">
+        <div class="d-flex">
+          <img src=" /images/logo.png" alt="Website Logo" class="img-fluid m-0 p-0 w-25">
+          <div>
+            <span class="text-white fs-5 ms-2">RareCapture</span><br>
+            <span class="slogan text-secondary ms-2">Snap it. Love it. Share it.</span>
+          </div>
+        </div>
+        <button id="sidebarClose" class="btn btn-outline-light btn-sm ms-auto d-md-none">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <nav class="nav flex-column px-2">
+        <a class="nav-link d-flex align-items-center" href="dashboard-admin.html">
+          <i class="ph-light ph-squares-four fs-4 me-2"></i> Dashboard
+        </a>
+        <a class="nav-link active d-flex align-items-center" href="users.html">
+          <i class="ph-light ph-users fs-4 me-2"></i> User Managment
+        </a>
+        <a class="nav-link d-flex align-items-center" href="events-.html">
+          <i class="ph ph-calendar-dots fs-4 me-2"></i>Events <span class="badge bg-primary ms-auto">NEW</span>
+        </a>
+        <a class="nav-link d-flex align-items-center" href="tasks.html">
+          <i class="ph ph-check-square fs-4 me-2"></i>Tasks
+        </a>
+        <a class="nav-link d-flex align-items-center" href="profile.html">
+          <i class="ph ph-user-circle fs-4 me-2"></i> Profile
+        </a>
+      </nav>
+
+      <div class="sidebar-footer px-3 mt-auto pb-4">
+        <a href="index.html" class="text-white text-decoration-none">
+          <i class="fa-solid fa-right-from-bracket me-2"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <div class="main flex-grow-1" style="margin-left: 280px;">
+      <!-- Topbar (unchanged) -->
+      <header class="topbar">
+        <div class="container-fluid d-flex align-items-center gap-3 py-3 top">
+          <button id="toggleSidebar" class="btn btn-outline-light d-md-none"><i class="bi bi-list"></i></button>
+
+          <div class="ms-auto d-flex justify-content-end align-items-center gap-2">
+            <!-- Avatar injected here -->
+            <span id="navAvatarWrap"></span>
+
+            <div class="d-none d-sm-block">
+              <div id="navName" class="fw-semibold text-white small"></div>
+              <div id="navHandle" class="text-secondary small"></div>
+            </div>
+            <button id="profileMenu" class="btn btn-link text-white d-none d-sm-inline p-0"></button>
+
+            <a href="index.html" class="text-white text-decoration-none ms-2"><i
+                class="fa-solid fa-right-from-bracket me-2"></i></a>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== Page content ===== -->
+      <main class="container-fluid py-4">
+        <div class="header d-flex justify-content-between align-items-center mb-4">
+          <div class="Title">
+            <h2 class="title fw-bold">User Managment</h2>
+            <p class="text-secondary">Manage your system users and roles here</p>
+          </div>
+
+          <button type="button" class="btn brand" data-bs-toggle="modal" data-bs-target="#addUserModal">
+            <i class="bi bi-plus-lg"></i>
+            Add User
+          </button>
+        </div>
+
+        <!-- Filters row -->
+        <div class="row inputs g-2 mb-3">
+          <div class="col-12 col-md-10">
+            <div class="input-group">
+              <span class="input-group-text bg-transparent border-0 ps-0">
+                <i class="bi bi-search text-secondary"></i>
+              </span>
+              <input id="searchInput" type="text" class="form-control" placeholder="search by role and email">
+            </div>
+          </div>
+          <div class="col-12 col-md-2">
+            <select class="form-select" id="myDropdown">
+              <option value="" selected>All Roles</option>
+              <option value="studio_admin">Studio Admin</option>
+              <option value="studio_member">Studio Member</option>
+              <option value="customer">Customer</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Users table -->
+        <div class="data-card">
+          <div class="table-responsive-modern">
+            <table class="table-modern">
+              <thead>
+                <tr>
+                  <th style="min-width: 220px;">Full Name</th>
+                  <th style="min-width: 160px;">Role</th>
+                  <th style="min-width: 260px;">Email</th>
+                  <th style="min-width: 140px;">Status</th>
+                  <th style="width: 120px;" class="text-end">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="table-body">
+                <!-- skeleton rows -->
+                <tr>
+                  <td>
+                    <div class="skeleton" style="width:50%"></div>
+                  </td>
+                  <td>
+                    <div class="skeleton" style="width:40%"></div>
+                  </td>
+                  <td>
+                    <div class="skeleton" style="width:70%"></div>
+                  </td>
+                  <td>
+                    <div class="skeleton" style="width:35%"></div>
+                  </td>
+                  <td class="text-end">
+                    <div class="skeleton" style="width:60px;margin-left:auto;"></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="skeleton" style="width:30%"></div>
+                  </td>
+                  <td>
+                    <div class="skeleton" style="width:45%"></div>
+                  </td>
+                  <td>
+                    <div class="skeleton" style="width:55%"></div>
+                  </td>
+                  <td>
+                    <div class="skeleton" style="width:35%"></div>
+                  </td>
+                  <td class="text-end">
+                    <div class="skeleton" style="width:60px;margin-left:auto;"></div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="empty-state" class="empty-state d-none">No users found.</div>
+        </div>
+
+        <!-- Pagination -->
+        <nav class="mt-3" id="pagination-container"></nav>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create User Modal -->
+  <div class="modal fade modal-dark" id="addUserModal" tabindex="-1" aria-labelledby="addUserLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title" id="addUserLabel">Create User</h5>
+            <div class="muted">Add a new user to the system.</div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <form id="createUserForm" novalidate>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="cuFullName">Full Name</label>
+                <input type="text" class="form-control" id="cuFullName" placeholder="Full name">
+                <div class="field-error" id="errFullName"></div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="cuEmail">Email</label>
+                <input type="email" class="form-control" id="cuEmail" placeholder="name@example.com">
+                <div class="field-error" id="errEmail"></div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="cuPassword">Password</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="cuPassword" placeholder="Min 6 characters">
+                  <button class="btn btn-quiet" type="button" id="togglePwd"><i class="bi bi-eye"></i></button>
+                </div>
+                <div class="field-error" id="errPassword"></div>
+              </div>
+
+              <div class="col-12 col-md-3">
+                <label class="form-label" for="cuRole">Role</label>
+                <select id="cuRole" class="form-select">
+                  <option value="customer" selected>Customer</option>
+                  <option value="studio_member">Studio Member</option>
+                  <option value="studio_admin">Studio Admin</option>
+                </select>
+                <div class="field-error" id="errRole"></div>
+              </div>
+
+              <div class="col-12 mt-4">
+                <label class="me-2">Active</label>
+                <label class="switch">
+                  <input id="cuActive" type="checkbox" checked>
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="col-12">
+                <div class="field-error" id="errGeneral"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" id="btnCreateUser" class="btn btn-brand">
+              Create
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit User Modal -->
+  <div class="modal fade modal-dark" id="editUserModal" tabindex="-1" aria-labelledby="editUserLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <div>
+            <h5 class="modal-title" id="editUserLabel">Edit User</h5>
+            <div class="muted">Update user information.</div>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <form id="editUserForm" novalidate>
+          <input type="hidden" id="euId" />
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="euFullName">Full Name</label>
+                <input type="text" class="form-control" id="euFullName" placeholder="Full name">
+                <div class="field-error" id="eErrFullName"></div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="euEmail">Email</label>
+                <input type="email" class="form-control" id="euEmail" placeholder="name@example.com">
+                <div class="field-error" id="eErrEmail"></div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="euPassword">Password (leave blank to keep current)</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="euPassword" placeholder="Unchanged">
+                  <button class="btn btn-quiet" type="button" id="togglePwdEdit"><i class="bi bi-eye"></i></button>
+                </div>
+                <div class="field-error" id="eErrPassword"></div>
+              </div>
+
+              <div class="col-12 col-md-3">
+                <label class="form-label" for="euRole">Role</label>
+                <select id="euRole" class="form-select">
+                  <option value="customer">Customer</option>
+                  <option value="studio_member">Studio Member</option>
+                  <option value="studio_admin">Studio Admin</option>
+                </select>
+                <div class="field-error" id="eErrRole"></div>
+              </div>
+
+              <div class="col-12 mt-4">
+                <label class="me-2">Active</label>
+                <label class="switch">
+                  <input id="euActive" type="checkbox">
+                  <span class="slider"></span>
+                </label>
+              </div>
+
+              <div class="col-12">
+                <div class="field-error" id="eErrGeneral"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" id="btnUpdateUser" class="btn btn-brand">
+              Update
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src=" /js/users.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+
+  <!-- Bootstrap & icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- Custom style -->
+  <link rel="stylesheet" href=" /css/dashboard.css" />
+
+</head>
+<body>
+
+  <!-- Sidebar / drawer -->
+  <div class="app d-flex">
+    <aside id="sidebar" class="sidebar text-white position-fixed">
+      <div class="sidebar-top p-4 d-flex align-items-center">
+        <div class="d-flex">
+          <img src=" /images/logo.png" alt="Website Logo" class="img-fluid m-0 p-0 brand-logo">
+          <div>
+            <span class="text-white fs-5 ms-2">RareCapture</span><br>
+            <span class="slogan text-secondary ms-2">Snap it. Love it. Share it.</span>
+          </div>
+        </div>
+        <button id="sidebarClose" class="btn btn-outline-light btn-sm ms-auto d-md-none">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <nav class="nav flex-column px-2 mt-3">
+        <a class="nav-link active d-flex align-items-center" href="dashboard.html">
+          <i class="ph-light ph-squares-four fs-4 me-2"></i> Dashboard
+        </a>
+        <a class="nav-link d-flex align-items-center" href="users.html">
+          <i class="ph-light ph-users fs-4 me-2"></i> User Managment
+        </a>
+        <a class="nav-link d-flex align-items-center" href="events-.html">
+          <i class="ph ph-calendar-dots fs-4 me-2"></i>Events <span class="badge bg-primary ms-auto">NEW</span>
+        </a>
+        <a class="nav-link d-flex align-items-center" href="tasks.html">
+          <i class="ph ph-check-square fs-4 me-2"></i>Tasks
+        </a>
+        <a class="nav-link d-flex align-items-center" href="profile.html">
+          <i class="ph ph-user-circle fs-4 me-2"></i> Profile
+        </a>
+      </nav>
+
+      <div class="sidebar-footer px-3 mt-auto pb-4">
+        <a href="index.html" class="text-white text-decoration-none">
+          <i class="fa-solid fa-right-from-bracket me-2"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <div class="main flex-grow-1" style="margin-left: 280px;">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="container-fluid d-flex align-items-center gap-3 py-3 top">
+          <button id="toggleSidebar" class="btn btn-outline-light d-md-none"><i class="bi bi-list"></i></button>
+
+          <div class="ms-auto d-flex justify-content-end align-items-center gap-3">
+
+            <div class="d-flex align-items-center gap-2">
+              <span id="navAvatarWrap"></span>
+
+              <div class="d-none d-sm-block">
+                <div id="navName" class="fw-semibold text-white small"></div>
+                <div id="navHandle" class="text-secondary small"></div>
+              </div>
+              <button id="profileMenu" class="btn btn-link text-white d-none d-sm-inline p-0"></button>
+            </div>
+
+            <a href="index.html" class="text-white text-decoration-none"><i
+                class="fa-solid fa-right-from-bracket me-2"></i></a>
+          </div>
+        </div>
+      </header>
+
+      <!-- KPI Cards row -->
+      <main class="container-fluid py-4">
+        <div class="Title">
+          <h2 class="title fw-bold">Dashboard</h2>
+          <p class="subtitle">Welcome to your dashboard, <strong>Admin!</strong></p>
+
+          <p class="text-secondary mt-5">Here are some key performance indicators to help you get a quick overview of your
+            dashboard.</p>
+
+        </div>
+        <div class="row kpi-row mx-4" id="kpiRow"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- jQuery & Bootstrap Bundle -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // ---------- Auth / header ----------
+    const storedUser = sessionStorage.getItem('loggedInUser');
+    let user = null;
+    try { user = storedUser ? JSON.parse(storedUser) : null; } catch (e) { user = null; }
+
+    function getAvatarInitials(name) {
+      if (!name || typeof name !== "string") return "U";
+      const words = name.trim().split(/\s+/);
+      let initials = words[0]?.charAt(0).toUpperCase() || 'U';
+      if (words.length > 1) {
+        initials += words[1].charAt(0).toUpperCase();
+      }
+      return initials;
+    }
+
+    function renderTopbarAvatar({ name, avatarUrl } = {}) {
+      const $wrap = $("#navAvatarWrap");
+      if (!$wrap.length) return;
+
+      if (avatarUrl) {
+        $wrap.html(`
+          <img src="${avatarUrl}"
+              alt="avatar"
+              class="rounded-circle border"
+              width="36" height="36"
+              style="object-fit:cover;">
+        `);
+        return;
+      }
+
+      const initials = getAvatarInitials(name);
+      $wrap.html(`
+        <div class="topbar-avatar"
+            aria-label="avatar"
+            title="${name ? String(name).replace(/"/g, '&quot;') : 'User'}"
+            style="
+                width:36px;height:36px;border-radius:50%;
+                background:#f97316;color:#fff;
+                display:flex;align-items:center;justify-content:center;
+                font-weight:700;font-size:14px;line-height:1;
+                border:1px solid rgba(255,255,255,.15);
+            ">
+          ${initials}
+        </div>
+      `);
+    }
+
+    const full_name = user?.full_name ?? 'Unknown';
+    const role = user?.role ?? 'Customer';
+    $("#navName").text(full_name);
+    $("#navHandle").text(role === "studio_admin" ? "Studio Admin" : role === "studio_member" ? "Studio Member" : "Customer");
+
+    renderTopbarAvatar({
+      name: full_name,
+      avatarUrl: user?.avatar_url || user?.avatar || ''
+    });
+
+    const accessToken = sessionStorage.getItem('accessToken');
+
+    // ---------- Helpers ----------
+    const formatNum = (v) => {
+      if (v === null || v === undefined) return '—';
+      if (typeof v === 'number') return v.toLocaleString();
+      const n = Number(v);
+      return Number.isFinite(n) ? n.toLocaleString() : String(v);
+    };
+    const toNumber = (v) => {
+      const n = Number(v);
+      return Number.isFinite(n) ? n : 0;
+    };
+    const formatPct = (v) => {
+      if (!Number.isFinite(v)) return '—';
+      const s = (Math.round(v * 10) / 10).toFixed(1);
+      return s.endsWith('.0') ? s.slice(0, -2) + '%' : s + '%';
+    };
+
+    const ACCENTS = ['accent-purple', 'accent-green', 'accent-yellow', 'accent-soft-blue'];
+    const ICON_COLORS = ['#b7a6ff', '#69e8c2', '#ffc66b', '#1E90FF'];
+
+    function buildCards(stats) {
+      const totals = {
+        users: toNumber(stats.total_users),
+        customers: toNumber(stats.total_customers),
+        admins: toNumber(stats.total_admins),
+        members: toNumber(stats.total_studio_members),
+        events: toNumber(stats.total_events),
+        activeEvents: toNumber(stats.active_events),
+        eventPhotos: toNumber(stats.total_event_photos),
+        refPhotos: toNumber(stats.total_reference_photos),
+        embeddings: toNumber(stats.total_face_embeddings),
+        matches: toNumber(stats.total_matches),
+        high: toNumber(stats.high_confidence_matches),
+        med: toNumber(stats.medium_confidence_matches),
+        low: toNumber(stats.low_confidence_matches)
+      };
+
+      const matchRate = totals.eventPhotos > 0
+        ? (totals.matches / totals.eventPhotos) * 100
+        : NaN;
+
+        return [
+        {
+          title: 'TOTAL USERS',
+          value: totals.users,
+          subtext: `${formatNum(totals.customers)} Customers , ${formatNum(totals.members)} Members & ${formatNum(totals.admins)} Admins`,
+          iconClass: 'ph ph-users-three'
+        },
+        {
+          title: 'EVENTS',
+          value: totals.events,
+          subtext: `Active: ${formatNum(totals.activeEvents)}`,
+          iconClass: 'ph ph-calendar-dots'
+        },
+        {
+          title: 'EVENT PHOTOS',
+          value: totals.eventPhotos,
+          subtext: '',
+          iconClass: 'ph ph-images'
+        },
+        {
+          title: 'MATCH RATE',
+          value: formatPct(matchRate),
+          subtext: `${formatNum(totals.matches)} / ${formatNum(totals.eventPhotos)}`,
+          iconClass: 'ph ph-percent'
+        },
+        {
+          title: 'TOTAL MATCHES',
+          value: totals.matches,
+          subtext: ``,
+          iconClass: 'ph ph-link'
+        },
+        {
+          title: 'REFERENCE PHOTOS',
+          value: totals.refPhotos,
+          subtext: '',
+          iconClass: 'ph ph-image'
+        },
+        {
+          title: 'FACE EMBEDDINGS',
+          value: totals.embeddings,
+          subtext: '',
+          iconClass: 'ph ph-brain'
+        },
+        {
+          title: 'TOTAL MATCHES',
+          value: totals.high,
+          subtext: `Meduim: ${formatNum(totals.med)} • Low: ${formatNum(totals.low)}`,
+          iconClass: 'ph ph-equals'
+        }
+      ];
+    }
+
+    function renderKpiCards() {
+      let stats = {};
+      try {
+        const raw = sessionStorage.getItem('stats');
+        stats = raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        stats = {};
+      }
+
+      const cards = buildCards(stats);
+      const $row = $("#kpiRow");
+      $row.empty();
+
+      cards.forEach((cfg, idx) => {
+        const accentClass = ACCENTS[idx % ACCENTS.length];
+        const iconColor = ICON_COLORS[idx % ICON_COLORS.length];
+        const valueHtml = typeof cfg.value === 'number' ? formatNum(cfg.value) : String(cfg.value);
+
+        const subHtml = cfg.subtext
+          ? `<div class="kpi-trend text-secondary">${cfg.subtext}</div>`
+          : '';
+
+        const $col = $(`
+        <div class="col-12 col-md-6 col-xl-3">
+          <div class="card kpi-card h-100">
+            <span class="kpi-accent ${accentClass}"></span>
+            <div class="kpi-content">
+              <div class="d-flex align-items-center gap-3">
+                <div class="kpi-icon" style="color:${iconColor}">
+                  <i class="${cfg.iconClass}"></i>
+                </div>
+                <div class="flex-grow-1 text-end">
+                  <div class="kpi-title text-secondary">${cfg.title}</div>
+                  <div class="kpi-value">${valueHtml}</div>
+                  ${subHtml}
+                </div>
+              </div>
+              <div class="kpi-spacer"></div>
+            </div>
+          </div>
+        </div>
+      `);
+
+        $row.append($col);
+      });
+    }
+
+    $(function () {
+      renderKpiCards();
+
+      $.ajax({
+        url: "http://192.168.0.222:7777/api/v1/admin/stats",
+        method: "GET",
+        contentType: "application/json",
+        headers: { Authorization: "Bearer " + accessToken },
+        success: function (response) {
+          if (response) {
+            sessionStorage.setItem('stats', JSON.stringify(response));
+            renderKpiCards();
+          }
+        },
+        error: function (error) {
+          console.log('Stats fetch error:', error);
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,282 @@
+/* =========================================================
+   PREMIUM USERS PAGE (MATCHES DASHBOARD EXACT THEME)
+========================================================= */
+
+:root {
+    --bg-main: #161618;
+    --bg-panel: #1c1c20;
+    --bg-card: #232327;
+    --border-soft: #2b2b30;
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --accent: #f97316;
+    --accent-hover: #ea580c;
+    --success: #22c55e;
+    --danger: #ef4444;
+}
+
+/* ================= PAGE BACKGROUND ================= */
+body {
+    background: var(--bg-main);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-primary);
+}
+
+/* ================= FILTER SECTION ================= */
+.inputs .form-control,
+.inputs .form-select {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-soft);
+    color: var(--text-primary);
+    border-radius: 14px;
+    padding: 12px 14px;
+    transition: all 0.2s ease;
+}
+
+.inputs .form-control::placeholder {
+    color: #6b7280;
+}
+
+.inputs .form-control:focus,
+.inputs .form-select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, .15);
+    background: var(--bg-panel);
+}
+
+.input-group>:not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+    border-top-left-radius: 14px;
+    border-bottom-left-radius: 14px;
+    border-top-right-radius: 14px;
+    border-bottom-right-radius: 14px;
+}
+
+/* ================= CARD WRAPPER ================= */
+.data-card {
+    background: var(--bg-card);
+    border-radius: 18px;
+    border: 1px solid var(--border-soft);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.data-card:hover {
+    transform: translateY(-3px);
+}
+
+/* ================= TABLE ================= */
+.table-responsive-modern {
+    overflow-x: auto;
+}
+
+.table-modern {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: var(--text-primary);
+}
+
+/* ===== HEADER ===== */
+.table-modern thead th {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 120%),
+        linear-gradient(0deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0));
+    border-bottom: 1px solid var(--border-soft);
+    font-weight: 600;
+    font-size: .85rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 16px 18px;
+}
+
+/* ===== BODY ===== */
+.table-modern tbody td {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border-soft);
+    vertical-align: middle;
+    font-size: .9rem;
+}
+
+/* Zebra + hover */
+.table-modern tbody tr:nth-child(odd) {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.table-modern tbody tr:hover {
+    background: rgba(255, 146, 68, 0.08);
+}
+
+/* Rounded corners on edges */
+.table-modern thead th:first-child {
+    border-top-left-radius: 12px;
+}
+
+.table-modern thead th:last-child {
+    border-top-right-radius: 12px;
+}
+
+.table-modern tbody tr:last-child td:first-child {
+    border-bottom-left-radius: 12px;
+}
+
+.table-modern tbody tr:last-child td:last-child {
+    border-bottom-right-radius: 12px;
+}
+
+/* ================= ROLE CHIP ================= */
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .35rem .8rem;
+    border-radius: 50px;
+    font-size: .75rem;
+    font-weight: 600;
+    border: 1px solid var(--border-soft);
+}
+
+/* Admin */
+.chip.studio_admin {
+    background: rgba(249, 115, 22, .15);
+    color: var(--accent);
+}
+
+/* Member */
+.chip.studio_member {
+    background: rgba(34, 197, 94, .15);
+    color: var(--success);
+}
+
+/* Customer */
+.chip.customer {
+    background: rgba(246, 167, 47, .18);
+    color: #ffc66b;
+}
+
+/* ================= STATUS ================= */
+.pill {
+    padding: .35rem .8rem;
+    border-radius: 10px;
+    font-size: .75rem;
+    font-weight: 600;
+    border: 1px solid var(--border-soft);
+}
+
+.pill.on {
+    background: rgba(34, 197, 94, .15);
+    color: var(--success);
+}
+
+.pill.off {
+    background: rgba(239, 68, 68, .15);
+    color: var(--danger);
+}
+
+/* ================= ACTION BUTTONS ================= */
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, .04);
+    border: 1px solid var(--border-soft);
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s ease;
+}
+
+.action-btn:hover {
+    background: rgba(249, 115, 22, .15);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(249, 115, 22, .25);
+}
+
+/* ================= ADD USER BUTTON ================= */
+.btn.brand {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    border: none;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn.brand:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(249, 115, 22, .4);
+}
+
+/* ================= EMPTY STATE ================= */
+.empty-state {
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 28px;
+}
+
+/* ================= LOADING SKELETON ================= */
+.skeleton {
+    height: 14px;
+    background: linear-gradient(90deg,
+            rgba(255, 255, 255, .06),
+            rgba(255, 255, 255, .12),
+            rgba(255, 255, 255, .06));
+    background-size: 200% 100%;
+    animation: shimmer 1.3s infinite;
+    border-radius: 8px;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* ================= PAGINATION ================= */
+.pagination-wrap {
+    gap: .5rem;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.pg-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-soft, #2b2b30);
+    color: var(--text-secondary, #9ca3af);
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.25s ease;
+    line-height: 1;
+}
+
+.pg-btn:hover {
+    background: rgba(249, 115, 22, .15);
+    color: var(--accent, #f97316);
+}
+
+.pg-btn.active {
+    background: var(--accent, #f97316);
+    border-color: var(--accent, #f97316);
+    color: #fff;
+    font-weight: 600;
+}
+
+.pg-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.pg-dots {
+    color: var(--text-secondary, #9ca3af);
+    padding: 6px 8px;
+    user-select: none;
+}

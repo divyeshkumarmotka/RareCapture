@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page | RareCapture </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/register.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+</head>
+
+<body>
+
+    <section class="py-3">
+        <div class="container pt-2">
+            <div class="card border-0 shadow-lg bg-card mt-5 rounded-5 overflow-hidden">
+                <div class="row">
+
+                    <div class="col-12 col-md-6 p-4 p-md-5 mb-md-0 text-white left-content">
+
+                        <div class="brand-wrapper d-flex align-items-center mb-4">
+                            <img src=" /images/logo.png" alt="RareCapture Logo" class="brand-logo me-3">
+
+                            <div>
+                                <div class="brand-title">RareCapture</div>
+                                <div class="brand-tagline">Snap it. Love it. Share it.</div>
+                            </div>
+                        </div>
+
+
+                        <p class="m-0 small link-accent">START FOR FREE</p>
+                        <h2 class="display-6 fw-normal lh-sm text-white">
+                            Create your account
+                        </h2>
+
+                        <p class="text-secondary">Join RareCapture and share your stories with the world</p>
+
+                        <form class="pt-3" id="registrationForm" novalidate>
+                            <!-- Fullname -->
+                            <div class="form-floating mb-1">
+                                <input type="text" class="form-control ps-4 text-dark" id="fullname"
+                                    placeholder="Fullname">
+                                <label for="fullname" class="float-label ps-4">Full Name</label>
+                                <small class="error-msg text-danger ps-3" id="fullnameError"></small>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="form-floating mb-1">
+                                <input type="email" class="form-control ps-4 text-dark" id="email"
+                                    placeholder="name@example.com">
+                                <label for="email" class="float-label ps-4">Email address</label>
+                                <small class="error-msg text-danger ps-3" id="emailError"></small>
+                            </div>
+
+
+                            <!-- Password -->
+                            <div class="form-floating mb-1">
+                                <input type="password" class="form-control ps-4 text-dark" id="password"
+                                    placeholder="Password">
+                                <label for="password" class="float-label ps-4">Password</label>
+                                <small class="error-msg text-danger ps-3" id="passwordError"></small>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="form-floating mb-1">
+                                <input type="password" class="form-control ps-4 text-dark" id="confirmPassword"
+                                    placeholder="Confirm Password">
+                                <label for="password" class="float-label ps-4">Confirm Password</label>
+                                <small class="error-msg text-danger ps-3" id="passwordError"></small>
+                            </div>
+
+
+                            <!-- CTA -->
+                            <button type="submit" class="btn btn-accent text-white fw-semibold mt-1 w-100"
+                                id="submitBtn">
+                                Create account
+                            </button>
+                            <p class="text-success mt-3" id="successMsg"></p>
+
+                            <p class="text-secondary text-center mt-3">
+                                Already a member?
+                                <a href="index.html" class="link-accent text-decoration-none">Log in</a>
+                            </p>
+                        </form>
+                    </div>
+
+                    <div class="col-12 col-md-6 p-4 p-md-5 right-content">
+                        <div class="ratio ratio-1x1 ratio-md-4x3 img-wraper">
+                            <img src=" /images/people-connected-social-media.jpg" alt="Hero image"
+                                class="img-fluid object-fit-cover img-outline rounded-5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        // fullname
+        function validateFullname() {
+            const fullname = $("#fullname").val().trim();
+            const regex = /^[a-zA-Z0-9 ]+$/;
+
+            if (fullname === "") {
+                $("#fullnameError").text("Fullname is required");
+                return false;
+            } else if (fullname.length < 3 || fullname.length > 20) {
+                $("#fullnameError").text("Full Name must be between 3 and 20 characters");
+                return false;
+            } else if (!regex.test(fullname)) {
+                $("#fullnameError").text("Only letters, numbers, and spaces allowed");
+                return false;
+            } else {
+                $("#fullnameError").text("");
+                return true;
+            }
+        }
+
+        // email
+        function validateEmail() {
+            const email = $("#email").val().trim();
+            const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email === "") {
+                $("#emailError").text("Email is required");
+                return false;
+            } else if (!regex.test(email)) {
+                $("#emailError").text("Enter a valid email address.");
+                return false;
+            } else {
+                $("#emailError").text("");
+                return true;
+            }
+        }
+
+        // password
+        function validatePassword() {
+            const password = $("#password").val();
+
+            const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()])[A-Za-z\d!@#$%^&*()]{8,12}$/;
+
+            if (password === "") {
+                $("#passwordError").text("Password is required");
+                return false;
+            } else if (!regex.test(password)) {
+                $("#passwordError").text(
+                    "8–12 chars, 1 uppercase, 1 lowercase, 1 number, 1 special char"
+                );
+                return false;
+            } else {
+                $("#passwordError").text("");
+                return true;
+            }
+        }
+
+        //confirm password
+        function validateConfirmPassword() {
+            const password = $("#password").val();
+            const confirmPassword = $("#confirmPassword").val();
+
+            if (password !== confirmPassword) {
+                $("#confirmPasswordError").text("Passwords do not match");
+                return false;
+            } else {
+                $("#confirmPasswordError").text("");
+                return true;
+            }
+        }
+
+        // Real-time validation
+        $("#fullname").on("input", validateFullname);
+        $("#email").on("input", validateEmail);
+        $("#password").on("input", validatePassword);
+        $("#confirmPassword").on("input", validateConfirmPassword);
+
+        // Form submit
+        $("#registrationForm").submit(function (e) {
+            e.preventDefault();
+
+            const isFullnameValid = validateFullname();
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+            const isConfirmPasswordValid = validateConfirmPassword();
+
+            if (isFullnameValid && isEmailValid && isPasswordValid && isConfirmPasswordValid) {
+                $("#successMsg").text("Registration Successful!");
+                registerUser();
+            } else {
+                $("#successMsg").text("");
+            }
+        });
+
+    });
+
+    //register user to api using ajax
+    function registerUser() {
+        const fullname = $("#fullname").val().trim();
+        const email = $("#email").val().trim();
+        const password = $("#password").val().trim();
+
+        $.ajax({
+            url: "http://192.168.0.222:7777/api/v1/auth/register",
+            method: "POST",
+            contentType: "application/json",
+            data: JSON.stringify({
+                "email": email,
+                "full_name": fullname,
+                "password": password,
+                "role": "customer"
+            }),
+            success: function (response) {
+                if (response.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Registered!',
+                        text: 'Your account has been created successfully.',
+                        confirmButtonText: 'OK',
+                        allowOutsideClick: true,
+                        allowEscapeKey: true
+                    });
+
+                } else {
+                    $("#message").css("color", "red").text(response.message || "Invalid credentials.");
+                }
+            },
+            error: function (xhr) {
+                $("#message").css("color", "red").text("Error: " + xhr.status + " " + xhr.statusText);
+            }
+        });
+    }
+</script>
+
+</html>

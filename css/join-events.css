@@ -1,0 +1,78 @@
+.input-group:not(.has-validation)>:not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+    border-bottom-right-radius: 14px;
+    border-top-right-radius: 14px;
+}
+
+.btn-join {
+    border-radius: 14px;
+    background: #f97316;
+}
+.result-card {
+  background: #111317; 
+  border: 1px solid rgba(249,115,22,0.15); 
+  border-radius: 18px;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  transition: 0.25s ease;
+  max-width: 500px;
+}
+
+.result-card:hover {
+  border-color: rgba(249,115,22,0.28);
+  transform: translateY(-2px);
+}
+
+/* Status Badge */
+.status-badge {
+  padding: 5px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.status-completed {
+  background: rgba(34,197,94,0.15);
+  color: #22c55e;
+  border: 1px solid rgba(34,197,94,0.4);
+}
+
+.status-pending {
+  background: rgba(250,204,21,0.2);
+  color: #facc15;
+  border: 1px solid rgba(250,204,21,0.4);
+}
+
+.status-paused {
+  background: rgba(148,163,184,0.2);
+  color: #94a3b8;
+  border: 1px solid rgba(148,163,184,0.4);
+}
+
+/* Meta items (date, photos) */
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #cfcfd5;
+  font-size: 14px;
+}
+.meta i {
+  color: #f97316;
+  font-size: 18px;
+}
+
+/* Call-to-Action Button */
+.btn-cta {
+  background: #f97316;
+  border: none;
+  color: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: 0.25s ease;
+}
+.btn-cta:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}

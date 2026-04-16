@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard</title>
+
+  <!-- Bootstrap & icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+  <!-- Custom style -->
+  <link rel="stylesheet" href=" /css/dashboard.css" />
+  <link rel="stylesheet" href=" /css/reference.css" />
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+  <div class="app d-flex">
+    <!-- ===== Sidebar ===== -->
+    <aside id="sidebar" class="sidebar text-white position-fixed">
+      <div class="sidebar-top p-4 d-flex align-items-center">
+        <div class="d-flex">
+          <img src=" /images/logo.png" alt="Website Logo" class="img-fluid m-0 p-0 brand-logo">
+          <div>
+            <span class="text-white fs-5 ms-2">RareCapture</span><br>
+            <span class="slogan text-secondary ms-2">Snap it. Love it. Share it.</span>
+          </div>
+        </div>
+        <button id="sidebarClose" class="btn btn-outline-light btn-sm ms-auto d-md-none">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <nav class="nav flex-column px-2 mt-1">
+        <a class="nav-link d-flex align-items-center" href="dashboard.html">
+          <i class="ph ph-calendar-dots fs-4 me-2"></i>My Events
+        </a>
+        <a class="nav-link d-flex align-items-center" href="join-event.html">
+          <i class="ph ph-link fs-4 me-2"></i>Join Event
+        </a>
+        <a class="nav-link active d-flex align-items-center" href="reference.html">
+          <i class="ph ph-camera fs-4 me-2"></i>Reference Photo
+        </a>
+        <a class="nav-link d-flex align-items-center" href="profile_.html">
+          <i class="ph ph-user-circle fs-4 me-2"></i>Profile
+        </a>
+      </nav>
+
+      <div class="sidebar-footer px-3 mt-auto pb-4">
+        <a href="index.html" class="text-white text-decoration-none">
+          <i class="fa-solid fa-right-from-bracket me-2"></i> Log out
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===== Main ===== -->
+    <div class="main flex-grow-1" style="margin-left: 280px;">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="container-fluid d-flex align-items-center gap-3 py-3 top">
+          <button id="toggleSidebar" class="btn btn-outline-light d-md-none"><i class="bi bi-list"></i></button>
+
+          <div class="ms-auto d-flex justify-content-end align-items-center gap-3">
+            <a id="btnCreateMobile" class="btn btn-primary d-md-none rounded-circle" href="create.html">
+              <i class="bi bi-plus-lg"></i>
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+              <span id="navAvatarWrap"></span>
+              <div class="d-none d-sm-block">
+                <div id="navName" class="fw-semibold text-white small"></div>
+                <div id="navHandle" class="text-secondary small"></div>
+              </div>
+              <button id="profileMenu" class="btn btn-link text-white d-none d-sm-inline p-0"></button>
+            </div>
+
+            <a href="index.html" class="text-white text-decoration-none">
+              <i class="fa-solid fa-right-from-bracket me-2"></i>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== Page content ===== -->
+      <main class="container-fluid py-4">
+        <div class="Title mb-4">
+          <h2 class="title fw-bold">Reference Photos</h2>
+          <p class="subtitle text-secondary">
+            Upload selfies so we can find you in event photos. You can upload up to 5 photos.
+          </p>
+        </div>
+
+        <!-- Upload Status -->
+        <div class="upload-status mb-3">
+          <span id="photoCount">0</span> of 5 reference photos uploaded
+        </div>
+
+        <div id="uploadBox" class="upload-box upload-content text-center" role="button" tabindex="0"
+            aria-label="Drag & drop or click to upload">
+          <i class="ph ph-upload-simple upload-icon"></i>
+          <p class="fw-semibold mb-1">Drag &amp; drop or click to upload</p>
+          <small class="text-secondary">JPEG or PNG, max 2MB each</small>
+        </div>
+
+        <input type="file" id="postImage" multiple accept="image/*" hidden>
+
+        <!-- Preview Grid -->
+        <div class="row g-3 mt-3" id="previewGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <script>
+  // ---------- Auth / header ----------
+  const storedUser = sessionStorage.getItem('loggedInUser');
+  let user = null;
+  try { user = storedUser ? JSON.parse(storedUser) : null; } catch (e) { user = null; }
+
+  function getAvatarInitials(name) {
+    if (!name || typeof name !== "string") return "U";
+    const words = name.trim().split(/\s+/);
+    let initials = words[0]?.charAt(0).toUpperCase() || 'U';
+    if (words.length > 1) initials += words[1].charAt(0).toUpperCase();
+    return initials;
+  }
+
+  function renderTopbarAvatar({ name, avatarUrl } = {}) {
+    const $wrap = $("#navAvatarWrap");
+    if (!$wrap.length) return;
+
+    if (avatarUrl) {
+      $wrap.html(`
+        <img src="${avatarUrl}"
+             alt="avatar"
+             class="rounded-circle border"
+             width="36" height="36"
+             style="object-fit:cover;">
+      `);
+      return;
+    }
+
+    const initials = getAvatarInitials(name);
+    $wrap.html(`
+      <div class="topbar-avatar"
+           aria-label="avatar"
+           title="${name ? String(name).replace(/"/g, '&quot;') : 'User'}"
+           style="
+             width:36px;height:36px;border-radius:50%;
+             background:#f97316;color:#fff;
+             display:flex;align-items:center;justify-content:center;
+             font-weight:700;font-size:14px;line-height:1;
+             border:1px solid rgba(255,255,255,.15);
+           ">
+        ${initials}
+      </div>
+    `);
+  }
+
+  const full_name = user?.full_name ?? 'Unknown';
+  const role = user?.role ?? 'Customer';
+  $("#navName").text(full_name);
+  $("#navHandle").text(
+    role === "studio_admin" ? "Studio Admin" :
+    role === "studio_member" ? "Studio Member" : "Customer"
+  );
+  renderTopbarAvatar({ name: full_name, avatarUrl: user?.avatar_url || user?.avatar || '' });
+
+  // ---------- Reference Photos ----------
+  $(function () {
+    const REF_UPLOAD_URL = `http://192.168.0.222:7777/api/v1/photos/reference`;
+
+    const DOWNLOAD_URL = (id) => `http://192.168.0.222:7777/api/v1/photos/${id}/download`;
+
+    const MAX_FILES = 5;
+    const MAX_SIZE  = 2 * 1024 * 1024;
+
+    const accessToken = sessionStorage.getItem("accessToken");
+    let uploadedPhotos = [];          
+    const objectUrlCache = new Map(); 
+    const localPreviews  = new Map();  
+
+    const $uploadBox   = $("#uploadBox");
+    const $fileInput   = $("#postImage"); 
+    const $previewGrid = $("#previewGrid");
+    const $photoCount  = $("#photoCount");
+
+    $(document).on("dragover drop", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    });
+
+    /* ================= LOAD PHOTOS ================= */
+    function loadReferencePhotos() {
+      $.ajax({
+        url: `http://192.168.0.222:7777/api/v1/photos/reference`,             
+        method: "GET",
+        contentType: "application/json",
+        headers: { Authorization: "Bearer " + accessToken },
+        success: function (res) {
+          uploadedPhotos = res?.photos || [];
+          renderPhotos();
+        },
+        error: function () {
+          Swal.fire("Error", "Failed to load reference photos", "error");
+        }
+      });
+    }
+
+    async function ensureDownloadedObjectUrl(photoId) {
+      if (objectUrlCache.has(photoId)) return objectUrlCache.get(photoId);
+
+      const resp = await fetch(DOWNLOAD_URL(photoId), {
+        headers: { Authorization: "Bearer " + accessToken }
+      });
+      if (!resp.ok) throw new Error("Download failed: " + resp.status);
+      const blob = await resp.blob();
+      const objUrl = URL.createObjectURL(blob);
+      objectUrlCache.set(photoId, objUrl);
+      return objUrl;
+    }
+
+    function statusBadge(statusRaw) {
+      const s = (statusRaw || "").toLowerCase();
+      if (s === "completed") return { text: "Completed", cls: "bg-success"};
+      if (s === "pending")   return { text: "Processing…", cls: "bg-warning text-dark" };
+      return { text: statusRaw || "Unknown", cls: "bg-secondary" };
+    }
+
+    function renderPhotos() {
+      $previewGrid.empty();
+      $photoCount.text(uploadedPhotos.length);
+
+      uploadedPhotos.forEach((photo) => {
+        const statusRaw = (photo.processing_status || "").toLowerCase();
+        const faces = Number.isFinite(photo.faces_detected) ? photo.faces_detected : 0;
+
+        const badgeText = statusRaw === "completed" ? "Completed"
+                        : statusRaw === "pending"   ? "Processing…" 
+                        : (photo.processing_status || "Unknown");
+        const badgeClass = statusRaw === "completed" ? "bg-success"
+                          : statusRaw === "pending"   ? "bg-warning text-dark"
+                          : "bg-secondary";
+
+        const initialSrc = localPreviews.get(photo.id) || (
+          "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+            <svg xmlns='http://www.w3.org/2000/svg' width='640' height='480'>
+              <rect width='100%' height='100%' fill='#2a2a2f'/>
+              <g fill='#f97316' font-family='Poppins, Arial' font-size='18'>
+                <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle'>Loading…</text>
+              </g>
+            </svg>
+          `)
+        );
+
+        const $card = $(`
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <div class="photo-card position-relative" style="overflow:hidden;">
+              ${''}
+              <img data-photo-id="${photo.id}" src="${initialSrc}" alt="${photo.original_filename || 'Reference photo'}" style="width:100%;height:220px;object-fit:cover;display:block;">
+              
+              <!-- Top-left status badge -->
+              <span class="photo-badge badge ${badgeClass}" style="position:absolute;left:8px;top:8px;">
+                ${badgeText}
+              </span>
+
+              <!-- Top-right delete -->
+              <button class="delete-btn btn btn-sm btn-outline-danger"
+                      style="position:absolute;right:8px;top:8px;border-radius:8px;padding:2px 6px"
+                      data-id="${photo.id}" aria-label="Delete photo">
+                <i class="ph ph-trash"></i>
+              </button>
+
+              <!-- Bottom-left matches counter -->
+              <div class="photo-matches-badge" title="Detected face matches">
+                <span><strong>${faces} </strong> face</span>
+              </div>
+            </div>
+          </div>
+        `);
+
+        $previewGrid.append($card);
+
+        if (!localPreviews.has(photo.id)) {
+          ensureDownloadedObjectUrl(photo.id)
+            .then(url => {
+              const imgEl = $card.find(`img[data-photo-id="${photo.id}"]`).get(0);
+              if (imgEl) imgEl.src = url;
+            })
+            .catch(() => { });
+        }
+      });
+    }
+
+    /* ================= DELETE ================= */
+    $previewGrid.on("click", ".delete-btn", function () {
+      const photoId = $(this).data("id");
+      if (!photoId) return;
+
+      $.ajax({
+        url: `http://192.168.0.222:7777/api/v1/photos/reference/${photoId}`,
+        method: "DELETE",
+        headers: { Authorization: "Bearer " + accessToken },
+        success: function () {
+          if (objectUrlCache.has(photoId)) {
+            URL.revokeObjectURL(objectUrlCache.get(photoId));
+            objectUrlCache.delete(photoId);
+          }
+          localPreviews.delete(photoId);
+
+          uploadedPhotos = uploadedPhotos.filter(p => p.id !== photoId);
+          renderPhotos();
+
+          Swal.fire({ icon: "success", title: "Deleted", timer: 900, showConfirmButton: false });
+        },
+        error: function () {
+          Swal.fire("Error", "Failed to delete photo", "error");
+        }
+      });
+    });
+
+    function validateFiles(files) {
+      const valid = [];
+      for (const file of files) {
+        const isImage = /^image\/(jpeg|png)$/i.test(file.type);
+        if (!isImage) {
+          Swal.fire("Invalid file", "Only JPEG or PNG images are allowed.", "warning");
+          continue;
+        }
+        if (file.size > MAX_SIZE) {
+          Swal.fire("Too large", "Max allowed size is 2MB per photo.", "warning");
+          continue;
+        }
+        valid.push(file);
+      }
+      return valid;
+    }
+
+    function uploadFiles(files) {
+      if (!files || !files.length) return;
+
+      const remaining = MAX_FILES - uploadedPhotos.length;
+      if (files.length > remaining) {
+        Swal.fire("Limit reached", `You can upload max ${MAX_FILES} photos. You can add ${remaining} more.`, "warning");
+        files = Array.from(files).slice(0, remaining);
+      }
+
+      files = validateFiles(files);
+
+      files.forEach((file) => {
+        let tempId;
+        if (window.crypto && typeof crypto.randomUUID === 'function') {
+          tempId = crypto.randomUUID();
+        } else {
+          tempId = 'tmp-' + Date.now() + '-' + Math.random().toString(36).slice(2);
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          localPreviews.set(tempId, reader.result);
+          uploadedPhotos.push({
+            id: tempId,
+            original_filename: file.name,
+            file_size: file.size,
+            mime_type: file.type,
+            processing_status: "pending",
+            uploaded_at: new Date().toISOString()
+          });
+          renderPhotos();
+        };
+        reader.readAsDataURL(file);
+
+        // Send to server
+        const formData = new FormData();
+        formData.append("file", file);
+
+        $.ajax({
+          url: `http://192.168.0.222:7777/api/v1/photos/reference`,
+          method: "POST",
+          headers: { Authorization: "Bearer " + accessToken },
+          processData: false,
+          contentType: false,
+          data: formData,
+          success: function (res) {
+            if (res?.photo) {
+              uploadedPhotos = uploadedPhotos.filter(p => p.id !== tempId);
+              const real = res.photo;
+              uploadedPhotos.push(real);
+
+              if (localPreviews.has(tempId)) {
+                localPreviews.set(real.id, localPreviews.get(tempId));
+                localPreviews.delete(tempId);
+              }
+
+              renderPhotos();
+            } else {
+              loadReferencePhotos();
+            }
+          },
+          error: function () {
+            uploadedPhotos = uploadedPhotos.filter(p => p.id !== tempId);
+            localPreviews.delete(tempId);
+            renderPhotos();
+            Swal.fire("Error", "Upload failed", "error");
+          }
+        });
+      });
+    }
+
+    $uploadBox.on("click keydown", function (e) {
+      if (e.type === "click" || (e.type === "keydown" && (e.key === "Enter" || e.key === " "))) {
+        $fileInput.trigger("click");
+      }
+    });
+
+    $fileInput.on("change", function (e) {
+      uploadFiles(e.target.files);
+      $(this).val("");
+    });
+
+    $uploadBox.on("dragover", function (e) {
+      e.preventDefault();
+      $(this).addClass("dragover");
+    });
+    $uploadBox.on("dragleave", function () {
+      $(this).removeClass("dragover");
+    });
+    $uploadBox.on("drop", function (e) {
+      e.preventDefault();
+      $(this).removeClass("dragover");
+      const files = e.originalEvent.dataTransfer.files;
+      uploadFiles(files);
+    });
+
+    loadReferencePhotos();
+  });
+</script>
+</body>
+</html>

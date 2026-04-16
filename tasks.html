@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tasks • RareCapture</title>
+
+    <!-- Bootstrap & icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2"></script>
+
+    <!-- Google font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href=" /css/dashboard.css" />
+    <link rel="stylesheet" href=" /css/table.css">
+</head>
+
+<body>
+
+    <!-- ===== App layout (SIDEBAR + NAVBAR UNCHANGED) ===== -->
+    <div class="app d-flex">
+        <aside id="sidebar" class="sidebar text-white position-fixed">
+            <div class="sidebar-top p-4 d-flex align-items-center">
+                <div class="d-flex">
+                    <img src=" /images/logo.png" alt="Website Logo" class="img-fluid m-0 p-0 w-25">
+                    <div>
+                        <span class="text-white fs-5 ms-2">RareCapture</span><br>
+                        <span class="slogan text-secondary ms-2">Snap it. Love it. Share it.</span>
+                    </div>
+                </div>
+                <button id="sidebarClose" class="btn btn-outline-light btn-sm ms-auto d-md-none">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <nav class="nav flex-column px-2">
+                <a class="nav-link d-flex align-items-center" href="dashboard-admin.html">
+                    <i class="ph-light ph-squares-four fs-4 me-2"></i> Dashboard
+                </a>
+                <a class="nav-link d-flex align-items-center" href="users.html">
+                    <i class="ph-light ph-users fs-4 me-2"></i> User Managment
+                </a>
+                <a class="nav-link d-flex align-items-center" href="events-.html">
+                    <i class="ph ph-calendar-dots fs-4 me-2"></i>Events <span
+                        class="badge bg-primary ms-auto">NEW</span>
+                </a>
+                <a class="nav-link active d-flex align-items-center" href="tasks.html">
+                    <i class="ph ph-check-square fs-4 me-2"></i>Tasks
+                </a>
+                <a class="nav-link d-flex align-items-center" href="profile.html">
+                    <i class="ph ph-user-circle fs-4 me-2"></i> Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-footer px-3 mt-auto pb-4">
+                <a href="index.html" class="text-white text-decoration-none">
+                    <i class="fa-solid fa-right-from-bracket me-2"></i> Log out
+                </a>
+            </div>
+        </aside>
+
+        <div class="main flex-grow-1" style="margin-left: 280px;">
+            <!-- Topbar (unchanged) -->
+            <header class="topbar">
+                <div class="container-fluid d-flex align-items-center gap-3 py-3 top">
+                    <button id="toggleSidebar" class="btn btn-outline-light d-md-none"><i
+                            class="bi bi-list"></i></button>
+
+                    <div class="ms-auto d-flex justify-content-end align-items-center gap-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <span id="navAvatarWrap"></span>
+
+                            <div class="d-none d-sm-block">
+                                <div id="navName" class="fw-semibold text-white small"></div>
+                                <div id="navHandle" class="text-secondary small"></div>
+                            </div>
+                            <button id="profileMenu" class="btn btn-link text-white d-none d-sm-inline p-0"></button>
+                        </div>
+
+                        <a href="index.html" class="text-white text-decoration-none"><i
+                                class="fa-solid fa-right-from-bracket me-2"></i></a>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ===== Page content ===== -->
+            <main class="container-fluid py-4">
+                <div class="header d-flex justify-content-between align-items-center mb-4">
+                    <div class="Title">
+                        <h2 class="title fw-bold">Task Monitor</h2>
+                        <p class="text-secondary">Track background processing tasks and monitor their progress.</p>
+                    </div>
+                </div>
+
+                <!-- Modern Tasks table -->
+                <div class="data-card">
+                    <div class="table-responsive-modern">
+                        <table class="table-modern">
+                            <thead>
+                                <tr>
+                                    <th style="min-width: 20px;">Task ID</th>
+                                    <th style="min-width: 160px;">Type</th>
+                                    <th style="min-width: 160px;">Status</th>
+                                    <th style="min-width: 240px;">Created</th>
+                                    <th style="width: 200px;">Details</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- Initial skeleton while loading -->
+                                <tr>
+                                    <td>
+                                        <div class="skeleton" style="width:50%"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton" style="width:40%"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton" style="width:70%"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton" style="width:35%"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton" style="width:60px;margin-left:auto;"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="skeleton" style="width:30%"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton" style="width:45%"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton" style="width:55%"></div>
+                                    </td>
+                                    <td>
+                                        <div class="skeleton" style="width:35%"></div>
+                                    </td>
+                                    <td class="text-end">
+                                        <div class="skeleton" style="width:60px;margin-left:auto;"></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="empty-state" class="empty-state d-none">No tasks to display.</div>
+                </div>
+
+                <!-- (Optional) Pagination container -->
+                <nav class="mt-3" id="pagination-container"></nav>
+            </main>
+        </div>
+    </div>
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ---------- Auth / header ----------
+        const storedUser = sessionStorage.getItem('loggedInUser');
+        let user = null;
+        try { user = storedUser ? JSON.parse(storedUser) : null; } catch (e) { user = null; }
+
+        function getAvatarInitials(name) {
+            if (!name || typeof name !== "string") return "U";
+            const words = name.trim().split(/\s+/);
+            let initials = words[0]?.charAt(0).toUpperCase() || 'U';
+            if (words.length > 1) {
+                initials += words[1].charAt(0).toUpperCase();
+            }
+            return initials;
+        }
+
+        function renderTopbarAvatar({ name, avatarUrl } = {}) {
+            const $wrap = $("#navAvatarWrap");
+            if (!$wrap.length) return;
+
+            if (avatarUrl) {
+                $wrap.html(`
+          <img src="${avatarUrl}"
+              alt="avatar"
+              class="rounded-circle border"
+              width="36" height="36"
+              style="object-fit:cover;">
+        `);
+                return;
+            }
+
+            const initials = getAvatarInitials(name);
+            $wrap.html(`
+        <div class="topbar-avatar"
+            aria-label="avatar"
+            title="${name ? String(name).replace(/"/g, '&quot;') : 'User'}"
+            style="
+                width:36px;height:36px;border-radius:50%;
+                background:#f97316;color:#fff;
+                display:flex;align-items:center;justify-content:center;
+                font-weight:700;font-size:14px;line-height:1;
+                border:1px solid rgba(255,255,255,.15);
+            ">
+          ${initials}
+        </div>
+      `);
+        }
+
+        const full_name = user?.full_name ?? 'Unknown';
+        const role = user?.role ?? 'Customer';
+        $("#navName").text(full_name);
+        $("#navHandle").text(role === "studio_admin" ? "Studio Admin" : role === "studio_member" ? "Studio Member" : "Customer");
+
+        renderTopbarAvatar({
+            name: full_name,
+            avatarUrl: user?.avatar_url || user?.avatar || ''
+        });
+
+
+        // ---------- Utilities ----------
+        // Proper HTML escape
+        const esc = (s) => String(s ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+
+        // Map status string to a colored pill
+        function statusPillFromText(status) {
+            const txt = String(status || '').toLowerCase();
+            if (['completed'].includes(txt)) {
+                return `<span class="pill on"><i class="ph ph-check-circle"></i> Completed</span>`;
+            }
+            if (['pending'].includes(txt)) {
+                return `<span class="pill off" style="background:rgba(246,167,47,.18);color:#ffc66b;"><i class="ph ph-clock"></i> Pending</span>`;
+            }
+            if (['failed'].includes(txt)) {
+                return `<span class="pill off"><i class="ph ph-x-circle"></i> Failed</span>`;
+            }
+            // default
+            return `<span class="pill off" style="background:rgba(255,255,255,.12);color:#d7d6de;"><i class="ph ph-circle"></i> ${esc(status ?? 'Unknown')}</span>`;
+        }
+
+        // Nice date-time
+        function timeAgo(input) {
+            if (!input) return '—';
+
+            const d = new Date(input);
+            if (isNaN(d.getTime())) return esc(input);
+
+            const now = new Date();
+            let diffMs = d.getTime() - now.getTime();
+
+            // Choose the best unit based on absolute difference
+            const units = [
+                { name: 'year', ms: 365 * 24 * 60 * 60 * 1000 },
+                { name: 'month', ms: 30 * 24 * 60 * 60 * 1000 },
+                { name: 'day', ms: 24 * 60 * 60 * 1000 },
+                { name: 'hour', ms: 60 * 60 * 1000 },
+                { name: 'minute', ms: 60 * 1000 },
+                { name: 'second', ms: 1000 }
+            ];
+
+            const abs = Math.abs(diffMs);
+
+            // If within ~5 seconds, say "just now"
+            if (abs < 5000) return 'just now';
+
+            // Pick first unit where value >= 1
+            let unit = 'second';
+            let value = Math.round(abs / 1000);
+            for (const u of units) {
+                const v = abs / u.ms;
+                if (v >= 1) {
+                    unit = u.name;
+                    value = Math.round(v);
+                    break;
+                }
+            }
+
+            const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+            const signed = diffMs > 0 ? value : -value;
+
+            // Add "about" for hours and above (matches your examples' vibe)
+            const needsAbout = ['hour', 'day', 'month', 'year'].includes(unit);
+            const phrase = rtf.format(signed, unit);
+
+            return needsAbout && phrase.endsWith('ago') ? `about ${phrase}` : phrase;
+        }
+
+
+        // Compact details renderer (stringify objects safely)
+        function renderDetails(details) {
+            if (details == null) return '—';
+            if (typeof details === 'string') return esc(details);
+            try {
+                return esc(JSON.stringify(details));
+            } catch {
+                return esc(String(details));
+            }
+        }
+
+        // Nice Task Type
+        function niceTaskType(type) {
+            if (type === 'process_event_photo') return 'Process Photo';
+            return 'Unknown';
+        }
+
+        // ---------- Data fetch & render ----------
+        $(function () {
+            loadPageData(1); x
+        });
+
+        function loadPageData(pageNumber) {
+            const token = sessionStorage.getItem('accessToken');
+
+            // Skeleton while loading
+            $("#empty-state").addClass("d-none");
+            $("#table-body").html(`
+        <tr>
+          <td><div class="skeleton" style="width:52%"></div></td>
+          <td><div class="skeleton" style="width:40%"></div></td>
+          <td><div class="skeleton" style="width:70%"></div></td>
+          <td><div class="skeleton" style="width:35%"></div></td>
+          <td><div class="skeleton" style="width:60px;margin-left:auto;"></div></td>
+        </tr>
+        <tr>
+          <td><div class="skeleton" style="width:30%"></div></td>
+          <td><div class="skeleton" style="width:45%"></div></td>
+          <td><div class="skeleton" style="width:55%"></div></td>
+          <td><div class="skeleton" style="width:35%"></div></td>
+          <td class="text-end"><div class="skeleton" style="width:60px;margin-left:auto;"></div></td>
+        </tr>
+      `);
+
+            $.ajax({
+                url: `http://192.168.0.222:7777/api/v1/tasks`,
+                method: "GET",
+                contentType: "application/json",
+                headers: { Authorization: `Bearer ${token}` },
+                success: function (res) {
+                    const tasks = res?.tasks ?? [];
+                    const $tbody = $("#table-body");
+                    $tbody.empty();
+
+                    if (!tasks.length) {
+                        $("#empty-state").removeClass("d-none");
+                        return;
+                    }
+
+                    tasks.forEach(t => {
+                        const id = t.task_id ?? t.id ?? '—';
+                        const type = t.task_type ?? t.type ?? '—';
+                        const status = t.status ?? '—';
+                        const created = t.created_at ?? t.created ?? t.createdOn ?? null;
+                        const details = t.details ?? t.message ?? t.info ?? null;
+
+                        $tbody.append(`
+                            <tr>
+                                <td>${esc(id)}</td>
+                                <td>${niceTaskType(type)}</td>
+                                <td>${statusPillFromText(status)}</td>
+                                <td>${timeAgo(created)}</td>
+                                <td>${renderDetails(details)}</td>
+                            </tr>
+                        `);
+                    });
+                },
+                error: function (xhr) {
+                    $("#table-body").empty();
+                    $("#empty-state").addClass("d-none");
+                    const errorMsg = xhr.responseJSON?.detail || "Something went wrong!";
+                    Swal.fire({ icon: "error", title: "Fetch Failed", text: errorMsg });
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
